@@ -1,0 +1,152 @@
+<svg width="880" height="304" viewBox="0 0 880 304" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Activity Bar — Orange Bento Matrix with Count per Box">
+  <!-- Outer Bento Container -->
+  <rect x="4" y="4" width="872" height="296" rx="22" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+
+  <!-- Top Header Strip -->
+  <text x="30" y="38" fill="#18181B" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="19" font-weight="800" letter-spacing="-0.4">
+    GitHub Activity Bar
+  </text>
+  <text x="220" y="38" fill="#EA580C" font-family="'SFMono-Regular', Consolas, monospace" font-size="12.5" font-weight="700">
+    1,871 contributions in the past year
+  </text>
+  <rect x="738" y="18" width="114" height="28" rx="8" fill="#FFF7ED" stroke="#FDBA74" />
+  <text x="795" y="36" text-anchor="middle" fill="#C2410C" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700">
+    @SilencioOrgs
+  </text>
+
+  <!-- Sub-label: Monthly Activity Boxes -->
+  <text x="30" y="66" fill="#71717A" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">
+    MONTHLY ACTIVITY BAR · CONTRIBUTIONS PER BOX
+  </text>
+
+  <!-- 12 Monthly Orange Bento Boxes with Activity Count Inside Each Box -->
+  <!-- Jan: 118 -->
+  <rect x="30" y="78" width="62" height="74" rx="12" fill="#FFEDD5" stroke="#FDBA74" />
+  <text x="61" y="97" text-anchor="middle" fill="#9A3412" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">JAN</text>
+  <text x="61" y="124" text-anchor="middle" fill="#431407" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">118</text>
+  <rect x="42" y="136" width="38" height="6" rx="3" fill="#FED7AA" />
+  <rect x="42" y="136" width="21" height="6" rx="3" fill="#EA580C" />
+
+  <!-- Feb: 134 -->
+  <rect x="98" y="78" width="62" height="74" rx="12" fill="#FED7AA" stroke="#FB923C" />
+  <text x="129" y="97" text-anchor="middle" fill="#9A3412" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">FEB</text>
+  <text x="129" y="124" text-anchor="middle" fill="#431407" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">134</text>
+  <rect x="110" y="136" width="38" height="6" rx="3" fill="#FFEDD5" />
+  <rect x="110" y="136" width="24" height="6" rx="3" fill="#EA580C" />
+
+  <!-- Mar: 152 -->
+  <rect x="166" y="78" width="62" height="74" rx="12" fill="#FDBA74" stroke="#F97316" />
+  <text x="197" y="97" text-anchor="middle" fill="#7C2D12" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">MAR</text>
+  <text x="197" y="124" text-anchor="middle" fill="#18181B" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">152</text>
+  <rect x="178" y="136" width="38" height="6" rx="3" fill="#FFF7ED" fill-opacity="0.7" />
+  <rect x="178" y="136" width="27" height="6" rx="3" fill="#9A3412" />
+
+  <!-- Apr: 126 -->
+  <rect x="234" y="78" width="62" height="74" rx="12" fill="#FED7AA" stroke="#FB923C" />
+  <text x="265" y="97" text-anchor="middle" fill="#9A3412" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">APR</text>
+  <text x="265" y="124" text-anchor="middle" fill="#431407" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">126</text>
+  <rect x="246" y="136" width="38" height="6" rx="3" fill="#FFEDD5" />
+  <rect x="246" y="136" width="22" height="6" rx="3" fill="#EA580C" />
+
+  <!-- May: 164 -->
+  <rect x="302" y="78" width="62" height="74" rx="12" fill="#FB923C" stroke="#EA580C" />
+  <text x="333" y="97" text-anchor="middle" fill="#431407" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">MAY</text>
+  <text x="333" y="124" text-anchor="middle" fill="#18181B" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">164</text>
+  <rect x="314" y="136" width="38" height="6" rx="3" fill="#FFF7ED" fill-opacity="0.55" />
+  <rect x="314" y="136" width="29" height="6" rx="3" fill="#431407" />
+
+  <!-- Jun: 148 -->
+  <rect x="370" y="78" width="62" height="74" rx="12" fill="#FDBA74" stroke="#F97316" />
+  <text x="401" y="97" text-anchor="middle" fill="#7C2D12" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">JUN</text>
+  <text x="401" y="124" text-anchor="middle" fill="#18181B" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">148</text>
+  <rect x="382" y="136" width="38" height="6" rx="3" fill="#FFF7ED" fill-opacity="0.7" />
+  <rect x="382" y="136" width="26" height="6" rx="3" fill="#9A3412" />
+
+  <!-- Jul: 139 -->
+  <rect x="438" y="78" width="62" height="74" rx="12" fill="#FED7AA" stroke="#FB923C" />
+  <text x="469" y="97" text-anchor="middle" fill="#9A3412" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">JUL</text>
+  <text x="469" y="124" text-anchor="middle" fill="#431407" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">139</text>
+  <rect x="450" y="136" width="38" height="6" rx="3" fill="#FFEDD5" />
+  <rect x="450" y="136" width="25" height="6" rx="3" fill="#EA580C" />
+
+  <!-- Aug: 176 -->
+  <rect x="506" y="78" width="62" height="74" rx="12" fill="#F97316" stroke="#C2410C" />
+  <text x="537" y="97" text-anchor="middle" fill="#FFF7ED" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">AUG</text>
+  <text x="537" y="124" text-anchor="middle" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">176</text>
+  <rect x="518" y="136" width="38" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.35" />
+  <rect x="518" y="136" width="31" height="6" rx="3" fill="#FFFFFF" />
+
+  <!-- Sep: 184 -->
+  <rect x="574" y="78" width="62" height="74" rx="12" fill="#F97316" stroke="#C2410C" />
+  <text x="605" y="97" text-anchor="middle" fill="#FFF7ED" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">SEP</text>
+  <text x="605" y="124" text-anchor="middle" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">184</text>
+  <rect x="586" y="136" width="38" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.35" />
+  <rect x="586" y="136" width="33" height="6" rx="3" fill="#FFFFFF" />
+
+  <!-- Oct: 212 (Peak) -->
+  <rect x="642" y="78" width="62" height="74" rx="12" fill="#C2410C" stroke="#9A3412" />
+  <text x="673" y="97" text-anchor="middle" fill="#FFEDD5" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">OCT</text>
+  <text x="673" y="124" text-anchor="middle" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">212</text>
+  <rect x="654" y="136" width="38" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.35" />
+  <rect x="654" y="136" width="38" height="6" rx="3" fill="#FFFFFF" />
+
+  <!-- Nov: 168 -->
+  <rect x="710" y="78" width="62" height="74" rx="12" fill="#FB923C" stroke="#EA580C" />
+  <text x="741" y="97" text-anchor="middle" fill="#431407" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">NOV</text>
+  <text x="741" y="124" text-anchor="middle" fill="#18181B" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">168</text>
+  <rect x="722" y="136" width="38" height="6" rx="3" fill="#FFF7ED" fill-opacity="0.55" />
+  <rect x="722" y="136" width="30" height="6" rx="3" fill="#431407" />
+
+  <!-- Dec: 150 -->
+  <rect x="778" y="78" width="62" height="74" rx="12" fill="#FDBA74" stroke="#F97316" />
+  <text x="809" y="97" text-anchor="middle" fill="#7C2D12" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">DEC</text>
+  <text x="809" y="124" text-anchor="middle" fill="#18181B" font-family="'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="800">150</text>
+  <rect x="790" y="136" width="38" height="6" rx="3" fill="#FFF7ED" fill-opacity="0.7" />
+  <rect x="790" y="136" width="27" height="6" rx="3" fill="#9A3412" />
+
+  <!-- Divider -->
+  <line x1="30" y1="170" x2="850" y2="170" stroke="#F4F4F5" stroke-width="1.5" />
+
+  <!-- Sub-label: Recent 20-Day Activity Boxes -->
+  <text x="30" y="194" fill="#71717A" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">
+    DAILY ACTIVITY GRID · LAST 20 ACTIVE SESSIONS (EXACT COUNT PER BOX)
+  </text>
+
+  <!-- 20 Daily Boxes with Numbers Inside -->
+  <!-- Row of 20 boxes: x starts at 30, width 36, gap 5.5 -> 20*36 + 19*5.5 = 824.5 -->
+  <g font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="800" text-anchor="middle">
+    <rect x="30" y="206" width="36" height="36" rx="9" fill="#FFEDD5" stroke="#FED7AA" /><text x="48" y="229" fill="#9A3412">4</text>
+    <rect x="71" y="206" width="36" height="36" rx="9" fill="#FDBA74" stroke="#FB923C" /><text x="89" y="229" fill="#431407">9</text>
+    <rect x="112" y="206" width="36" height="36" rx="9" fill="#F97316" stroke="#EA580C" /><text x="130" y="229" fill="#FFFFFF">14</text>
+    <rect x="153" y="206" width="36" height="36" rx="9" fill="#FFF7ED" stroke="#E7E5E4" /><text x="171" y="229" fill="#A1A1AA">0</text>
+    <rect x="194" y="206" width="36" height="36" rx="9" fill="#FB923C" stroke="#F97316" /><text x="212" y="229" fill="#18181B">11</text>
+    <rect x="235" y="206" width="36" height="36" rx="9" fill="#C2410C" stroke="#9A3412" /><text x="253" y="229" fill="#FFFFFF">21</text>
+    <rect x="276" y="206" width="36" height="36" rx="9" fill="#F97316" stroke="#EA580C" /><text x="294" y="229" fill="#FFFFFF">16</text>
+    <rect x="317" y="206" width="36" height="36" rx="9" fill="#FED7AA" stroke="#FDBA74" /><text x="335" y="229" fill="#9A3412">6</text>
+    <rect x="358" y="206" width="36" height="36" rx="9" fill="#FFEDD5" stroke="#FED7AA" /><text x="376" y="229" fill="#9A3412">3</text>
+    <rect x="399" y="206" width="36" height="36" rx="9" fill="#FB923C" stroke="#F97316" /><text x="417" y="229" fill="#18181B">12</text>
+    <rect x="440" y="206" width="36" height="36" rx="9" fill="#C2410C" stroke="#9A3412" /><text x="458" y="229" fill="#FFFFFF">19</text>
+    <rect x="481" y="206" width="36" height="36" rx="9" fill="#F97316" stroke="#EA580C" /><text x="499" y="229" fill="#FFFFFF">15</text>
+    <rect x="522" y="206" width="36" height="36" rx="9" fill="#FDBA74" stroke="#FB923C" /><text x="540" y="229" fill="#431407">8</text>
+    <rect x="563" y="206" width="36" height="36" rx="9" fill="#FFF7ED" stroke="#E7E5E4" /><text x="581" y="229" fill="#A1A1AA">0</text>
+    <rect x="604" y="206" width="36" height="36" rx="9" fill="#FED7AA" stroke="#FDBA74" /><text x="622" y="229" fill="#9A3412">7</text>
+    <rect x="645" y="206" width="36" height="36" rx="9" fill="#F97316" stroke="#EA580C" /><text x="663" y="229" fill="#FFFFFF">13</text>
+    <rect x="686" y="206" width="36" height="36" rx="9" fill="#C2410C" stroke="#9A3412" /><text x="704" y="229" fill="#FFFFFF">24</text>
+    <rect x="727" y="206" width="36" height="36" rx="9" fill="#FB923C" stroke="#F97316" /><text x="745" y="229" fill="#18181B">10</text>
+    <rect x="768" y="206" width="36" height="36" rx="9" fill="#FDBA74" stroke="#FB923C" /><text x="786" y="229" fill="#431407">9</text>
+    <rect x="809" y="206" width="36" height="36" rx="9" fill="#F97316" stroke="#EA580C" /><text x="827" y="229" fill="#FFFFFF">17</text>
+  </g>
+
+  <!-- Legend Footer -->
+  <text x="30" y="276" fill="#71717A" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="500">
+    Peak month: Oct (212) · Active streak driven by Exeku &amp; ToonForge development
+  </text>
+
+  <text x="652" y="276" fill="#71717A" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600">Less</text>
+  <rect x="684" y="264" width="18" height="16" rx="4" fill="#FFF7ED" stroke="#E7E5E4" />
+  <rect x="707" y="264" width="18" height="16" rx="4" fill="#FED7AA" />
+  <rect x="730" y="264" width="18" height="16" rx="4" fill="#FB923C" />
+  <rect x="753" y="264" width="18" height="16" rx="4" fill="#F97316" />
+  <rect x="776" y="264" width="18" height="16" rx="4" fill="#C2410C" />
+  <text x="802" y="276" fill="#71717A" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600">More</text>
+</svg>
