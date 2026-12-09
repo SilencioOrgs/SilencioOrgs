@@ -1,0 +1,40 @@
+name: Update GitHub Activity Bento Card
+
+on:
+  schedule:
+    # Runs daily at 00:00 UTC (08:00 AM GMT+8)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-activity-svg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate real GitHub activity SVG
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+          GITHUB_USERNAME: ${{ vars.GITHUB_USERNAME || 'SilencioOrgs' }}
+        run: npx --yes tsx scripts/update-github-activity.ts
+
+      - name: Commit updated SVG if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/bento/github-activity-bar.svg
+          if git diff --staged --quiet; then
+            echo "No changes to github-activity-bar.svg"
+          else
+            git commit -m "chore: refresh GitHub activity bento SVG"
+            git push
+          fi

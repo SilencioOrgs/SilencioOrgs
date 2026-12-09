@@ -1,16 +1,16 @@
 import { ArrowUpRight } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  ACTIVITY_CALENDAR_CELLS,
-  CALENDAR_WEEK_COUNT,
   PROFILE,
-  WEEKLY_TREND_POINTS,
   buildTrendSvgPaths,
-  getMonthColumnMarkers,
   getOrangeIntensityLevel,
   getPeakWeeklyTrend,
   type OrangeIntensity,
 } from '../utils/profileData';
+import {
+  getBaselineGitHubActivity,
+  type GitHubActivityPayload,
+} from '../utils/githubActivity';
 
 const DARK_ORANGE_SQUARE_CLASSES: Record<OrangeIntensity, string> = {
   0: 'bg-[#1C2128] border-[#30363D] text-[#6E7681] hover:border-orange-500/60',
@@ -28,21 +28,66 @@ const DAY_LABELS: Record<number, string> = {
 };
 
 export function GitHubActivityBento() {
+  const [activity, setActivity] = useState<GitHubActivityPayload>(() =>
+    getBaselineGitHubActivity()
+  );
   const [selectedCellId, setSelectedCellId] = useState<string>('w13-d2');
 
-  const monthMarkers = getMonthColumnMarkers();
-  const peakWeek = getPeakWeeklyTrend(WEEKLY_TREND_POINTS);
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch('/api/github-activity', { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) return null;
+        return res.json() as Promise<GitHubActivityPayload>;
+      })
+      .then((data) => {
+        if (
+          !data ||
+          !Array.isArray(data.cells) ||
+          data.cells.length === 0 ||
+          !Array.isArray(data.weeklyPoints) ||
+          data.weeklyPoints.length === 0
+        ) {
+          return;
+        }
+        setActivity(data);
+        if (data.source === 'github-live') {
+          const peakCell = data.cells.reduce((best, cell) =>
+            cell.count > best.count ? cell : best
+          );
+          setSelectedCellId(peakCell.id);
+        }
+      })
+      .catch(() => {
+        // Keep baseline calendar on network cancellation or offline state
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const {
+    annualContributions,
+    weeksCount,
+    cells,
+    weeklyPoints,
+    monthMarkers,
+    username,
+  } = activity;
+
+  const peakWeek = getPeakWeeklyTrend(weeklyPoints);
+  const maxDayCount = Math.max(...cells.map((c) => c.count), 1);
 
   const selectedCell =
-    ACTIVITY_CALENDAR_CELLS.find((c) => c.id === selectedCellId) ??
-    ACTIVITY_CALENDAR_CELLS[0];
-  const activeWeek = WEEKLY_TREND_POINTS[selectedCell.weekIndex];
+    cells.find((c) => c.id === selectedCellId) ?? cells[0];
+  const activeWeek =
+    weeklyPoints[selectedCell.weekIndex] ?? weeklyPoints[0];
 
   // Build responsive SVG trend graph geometry below the calendar
   const graphW = 860;
   const graphH = 128;
   const { linePath, areaPath, coords } = buildTrendSvgPaths(
-    WEEKLY_TREND_POINTS,
+    weeklyPoints,
     graphW,
     graphH,
     18,
@@ -51,12 +96,12 @@ export function GitHubActivityBento() {
   );
 
   // Organize cells by week column for crisp GitHub calendar rendering
-  const weeks = Array.from({ length: CALENDAR_WEEK_COUNT }, (_, weekIdx) =>
-    DAY_ROWS.map(
-      (dayIdx) =>
-        ACTIVITY_CALENDAR_CELLS[weekIdx * 7 + dayIdx]
-    )
+  const weeks = Array.from({ length: weeksCount }, (_, weekIdx) =>
+    DAY_ROWS.map((dayIdx) => cells[weekIdx * 7 + dayIdx]).filter(Boolean)
   );
+
+  const profileHandle = `@${username}`;
+  const profileUrl = `https://github.com/${encodeURIComponent(username)}`;
 
   return (
     <section
@@ -72,8 +117,8 @@ export function GitHubActivityBento() {
               GitHub Activity
             </h2>
             <span className="font-mono text-sm font-semibold tabular-nums text-orange-400">
-              {PROFILE.annualContributions.toLocaleString()} contributions in
-              the past year
+              {annualContributions.toLocaleString()} contributions in the past
+              year
             </span>
           </div>
           <p className="mt-1 text-xs text-[#8B949E]">
@@ -83,12 +128,12 @@ export function GitHubActivityBento() {
         </div>
 
         <a
-          href={PROFILE.links.github}
+          href={profileUrl || PROFILE.links.github}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-[40px] self-start items-center gap-1.5 rounded-xl border border-[#30363D] bg-[#0D1117] px-3.5 py-2 font-mono text-xs font-semibold text-orange-300 transition-colors duration-150 hover:border-orange-500 hover:text-orange-200 whitespace-nowrap shrink-0 md:self-auto"
         >
-          <span>{PROFILE.handle}</span>
+          <span>{profileHandle}</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
@@ -101,10 +146,10 @@ export function GitHubActivityBento() {
             <div
               className="grid flex-1 gap-1.5"
               style={{
-                gridTemplateColumns: `repeat(${CALENDAR_WEEK_COUNT}, minmax(0, 1fr))`,
+                gridTemplateColumns: `repeat(${weeksCount}, minmax(0, 1fr))`,
               }}
             >
-              {Array.from({ length: CALENDAR_WEEK_COUNT }, (_, weekIdx) => {
+              {Array.from({ length: weeksCount }, (_, weekIdx) => {
                 const marker = monthMarkers.find(
                   (m) => m.weekIndex === weekIdx
                 );
@@ -137,7 +182,7 @@ export function GitHubActivityBento() {
               data-testid="github-calendar-grid"
               className="grid flex-1 gap-1.5"
               style={{
-                gridTemplateColumns: `repeat(${CALENDAR_WEEK_COUNT}, minmax(0, 1fr))`,
+                gridTemplateColumns: `repeat(${weeksCount}, minmax(0, 1fr))`,
               }}
             >
               {weeks.map((weekCells, weekIdx) => {
@@ -150,7 +195,10 @@ export function GitHubActivityBento() {
                     }`}
                   >
                     {weekCells.map((cell) => {
-                      const level = getOrangeIntensityLevel(cell.count);
+                      const level = getOrangeIntensityLevel(
+                        cell.count,
+                        maxDayCount
+                      );
                       const isSelected = cell.id === selectedCell.id;
                       return (
                         <button
