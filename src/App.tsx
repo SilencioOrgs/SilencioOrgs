@@ -57,7 +57,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F5F3] text-zinc-900">
+    <div className="min-h-screen bg-[#0D1117] text-[#F0F6FC]">
       <Header
         copiedReadme={copiedReadme}
         onCopyReadme={handleCopyReadme}
@@ -65,12 +65,12 @@ export function App() {
       />
 
       <main className="mx-auto max-w-[1280px] px-5 py-6 md:px-8 md:py-8">
-        {/* Workspace View Switcher (keeps Header strictly 3-zone) */}
+        {/* Workspace View Switcher */}
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="tablist"
             aria-label="Workspace view"
-            className="grid w-full grid-cols-3 items-center gap-1 rounded-2xl border border-stone-200 bg-white p-1 sm:inline-flex sm:w-auto sm:self-start"
+            className="grid w-full grid-cols-3 items-center gap-1 rounded-2xl border border-[#30363D] bg-[#161B22] p-1 sm:inline-flex sm:w-auto sm:self-start"
           >
             <button
               type="button"
@@ -79,8 +79,8 @@ export function App() {
               onClick={() => setMode('dashboard')}
               className={`min-h-[38px] rounded-xl px-2 py-1.5 text-center text-[11px] font-semibold transition-colors duration-150 whitespace-nowrap sm:px-3.5 sm:text-xs cursor-pointer ${
                 mode === 'dashboard'
-                  ? 'bg-orange-600 text-white'
-                  : 'text-zinc-600 hover:text-zinc-900'
+                  ? 'bg-orange-500 text-[#0D1117] font-bold'
+                  : 'text-[#8B949E] hover:text-[#F0F6FC]'
               }`}
             >
               Dashboard
@@ -92,8 +92,8 @@ export function App() {
               onClick={() => setMode('preview')}
               className={`min-h-[38px] rounded-xl px-2 py-1.5 text-center text-[11px] font-semibold transition-colors duration-150 whitespace-nowrap sm:px-3.5 sm:text-xs cursor-pointer ${
                 mode === 'preview'
-                  ? 'bg-orange-600 text-white'
-                  : 'text-zinc-600 hover:text-zinc-900'
+                  ? 'bg-orange-500 text-[#0D1117] font-bold'
+                  : 'text-[#8B949E] hover:text-[#F0F6FC]'
               }`}
             >
               README.md
@@ -105,21 +105,21 @@ export function App() {
               onClick={() => setMode('raw')}
               className={`min-h-[38px] rounded-xl px-2 py-1.5 text-center text-[11px] font-semibold transition-colors duration-150 whitespace-nowrap sm:px-3.5 sm:text-xs cursor-pointer ${
                 mode === 'raw'
-                  ? 'bg-orange-600 text-white'
-                  : 'text-zinc-600 hover:text-zinc-900'
+                  ? 'bg-orange-500 text-[#0D1117] font-bold'
+                  : 'text-[#8B949E] hover:text-[#F0F6FC]'
               }`}
             >
               Raw .md
             </button>
           </div>
 
-          <p className="text-xs text-zinc-500">
-            Orange Bento Profile · Modeled on{' '}
+          <p className="text-xs text-[#8B949E]">
+            GitHub Dark Bento · Modeled on{' '}
             <a
               href={PROFILE.links.portfolio}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-orange-700 underline decoration-orange-300 underline-offset-4 hover:text-orange-800"
+              className="font-semibold text-orange-400 underline decoration-orange-500/40 underline-offset-4 hover:text-orange-300"
             >
               {PROFILE.links.portfolioLabel}
             </a>
@@ -148,8 +148,8 @@ export function App() {
         )}
       </main>
 
-      <footer className="mt-8 border-t border-stone-200/80 py-6">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-5 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between md:px-8">
+      <footer className="mt-8 border-t border-[#21262D] py-6">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-5 text-xs text-[#8B949E] sm:flex-row sm:items-center sm:justify-between md:px-8">
           <p>
             {PROFILE.name} · {PROFILE.institution}
           </p>
@@ -158,7 +158,7 @@ export function App() {
               href={PROFILE.links.portfolio}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-zinc-700 hover:text-orange-600"
+              className="font-medium text-[#C9D1D9] hover:text-orange-400"
             >
               {PROFILE.links.portfolioLabel}
             </a>
@@ -167,14 +167,14 @@ export function App() {
               href={PROFILE.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-zinc-700 hover:text-orange-600"
+              className="font-medium text-[#C9D1D9] hover:text-orange-400"
             >
               LinkedIn
             </a>
             <span aria-hidden="true">·</span>
             <a
               href={`mailto:${PROFILE.links.email}`}
-              className="font-mono font-medium text-zinc-700 hover:text-orange-600"
+              className="font-mono font-medium text-[#C9D1D9] hover:text-orange-400"
             >
               {PROFILE.links.email}
             </a>

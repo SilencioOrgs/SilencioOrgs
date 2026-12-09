@@ -43,20 +43,22 @@ export interface SelectedWorkItem {
   url: string;
 }
 
-export interface MonthlyActivityItem {
+export interface CalendarDayCell {
   id: string;
-  month: string;
-  count: number;
-  commits: number;
-  pullRequests: number;
-  focus: string;
-}
-
-export interface DailyActivityItem {
-  id: string;
-  label: string;
+  weekIndex: number;
+  dayIndex: number; // 0 = Sun ... 6 = Sat
+  dateLabel: string;
+  monthLabel: string;
   count: number;
   note: string;
+}
+
+export interface WeeklyTrendPoint {
+  weekIndex: number;
+  label: string;
+  monthLabel: string;
+  total: number;
+  maxDay: number;
 }
 
 export interface DashboardStat {
@@ -73,6 +75,7 @@ export interface ProfileData {
   location: string;
   status: string;
   connectNote: string;
+  annualContributions: number;
   stats: DashboardStat[];
   links: {
     portfolio: string;
@@ -109,6 +112,7 @@ export const PROFILE: ProfileData = {
     'Open to Software Development / Software Engineering internship and OJT opportunities.',
   connectNote:
     'Always happy to connect with engineers, collaborate on meaningful projects, or discuss software engineering internships and OJT roles.',
+  annualContributions: 1871,
   stats: [
     { label: 'Exp', value: '3y' },
     { label: 'Builds', value: '09' },
@@ -124,43 +128,127 @@ export const PROFILE: ProfileData = {
   },
 };
 
-export const MONTHLY_ACTIVITY: MonthlyActivityItem[] = [
-  { id: 'jan', month: 'JAN', count: 118, commits: 94, pullRequests: 14, focus: 'Full-Stack Web APIs' },
-  { id: 'feb', month: 'FEB', count: 134, commits: 109, pullRequests: 16, focus: 'PostgreSQL & Schema Design' },
-  { id: 'mar', month: 'MAR', count: 152, commits: 121, pullRequests: 19, focus: 'Flutter & Mobile UI' },
-  { id: 'apr', month: 'APR', count: 126, commits: 102, pullRequests: 15, focus: 'n8n & Gemini Automations' },
-  { id: 'may', month: 'MAY', count: 164, commits: 133, pullRequests: 20, focus: 'Ordering & Telemetry Apps' },
-  { id: 'jun', month: 'JUN', count: 148, commits: 119, pullRequests: 18, focus: 'AI Tone Profiler & Pipelines' },
-  { id: 'jul', month: 'JUL', count: 139, commits: 112, pullRequests: 16, focus: 'Portfolio Bento Architecture' },
-  { id: 'aug', month: 'AUG', count: 176, commits: 144, pullRequests: 21, focus: 'Exeku Code Editor Core' },
-  { id: 'sep', month: 'SEP', count: 184, commits: 151, pullRequests: 22, focus: 'Sandboxed Judge Pipeline' },
-  { id: 'oct', month: 'OCT', count: 212, commits: 175, pullRequests: 26, focus: 'Multi-Language Judging & Tests' },
-  { id: 'nov', month: 'NOV', count: 168, commits: 137, pullRequests: 20, focus: 'Classroom Contests & Auth' },
-  { id: 'dec', month: 'DEC', count: 150, commits: 122, pullRequests: 18, focus: 'Edge Hosting & Bento README' },
+// 22 weeks x 7 days (Sun -> Sat) realistic contribution counts (matching GitHub's 7-row layout)
+const RAW_WEEKLY_MATRIX: { month: string; startDay: string; days: number[]; focus: string }[] = [
+  { month: 'Jul', startDay: 'Jul 06', days: [0, 3, 5, 2, 4, 1, 0], focus: 'Portfolio Bento Grid setup' },
+  { month: 'Jul', startDay: 'Jul 13', days: [1, 4, 6, 3, 5, 2, 0], focus: 'TypeScript & schema cleanup' },
+  { month: 'Jul', startDay: 'Jul 20', days: [0, 2, 4, 7, 5, 3, 1], focus: 'Responsive layout & tests' },
+  { month: 'Jul', startDay: 'Jul 27', days: [2, 5, 8, 4, 6, 3, 0], focus: 'Supabase auth & policies' },
+  { month: 'Aug', startDay: 'Aug 03', days: [0, 6, 9, 5, 7, 4, 2], focus: 'Exeku problem bank API' },
+  { month: 'Aug', startDay: 'Aug 10', days: [1, 7, 11, 8, 6, 5, 0], focus: 'Monaco editor integration' },
+  { month: 'Aug', startDay: 'Aug 17', days: [3, 5, 8, 10, 9, 4, 1], focus: 'Code runner queue workers' },
+  { month: 'Aug', startDay: 'Aug 24', days: [0, 6, 12, 9, 7, 6, 2], focus: 'Python 3 sandbox isolation' },
+  { month: 'Sep', startDay: 'Sep 01', days: [2, 8, 13, 11, 9, 5, 1], focus: 'C++ & C compiler runner' },
+  { month: 'Sep', startDay: 'Sep 08', days: [0, 7, 10, 14, 8, 6, 3], focus: 'Java execution container' },
+  { month: 'Sep', startDay: 'Sep 15', days: [4, 9, 15, 12, 11, 7, 2], focus: 'Deterministic verdict engine' },
+  { month: 'Sep', startDay: 'Sep 22', days: [1, 11, 16, 13, 10, 8, 0], focus: 'Contest timer & leaderboard' },
+  { month: 'Oct', startDay: 'Oct 01', days: [3, 14, 18, 15, 12, 9, 4], focus: 'Live classroom contest beta' },
+  { month: 'Oct', startDay: 'Oct 08', days: [5, 16, 21, 17, 14, 11, 3], focus: 'Peak sandbox stress tests' },
+  { month: 'Oct', startDay: 'Oct 15', days: [2, 13, 19, 16, 15, 10, 4], focus: 'Clerk role guards & grading' },
+  { month: 'Oct', startDay: 'Oct 22', days: [1, 10, 15, 14, 12, 8, 2], focus: 'Automated E2E test suite' },
+  { month: 'Nov', startDay: 'Nov 01', days: [0, 8, 12, 11, 9, 6, 3], focus: 'n8n & Gemini API pipelines' },
+  { month: 'Nov', startDay: 'Nov 08', days: [2, 9, 14, 10, 11, 7, 1], focus: 'Rydar mobile telemetry UI' },
+  { month: 'Nov', startDay: 'Nov 15', days: [1, 7, 11, 13, 8, 5, 0], focus: 'Docker & edge deployment' },
+  { month: 'Nov', startDay: 'Nov 22', days: [3, 10, 15, 12, 9, 6, 2], focus: 'Exeku arena performance pass' },
+  { month: 'Dec', startDay: 'Dec 01', days: [2, 12, 17, 14, 11, 8, 4], focus: 'Dark-mode Bento README' },
+  { month: 'Dec', startDay: 'Dec 08', days: [4, 11, 16, 13, 15, 9, 3], focus: 'Orange GitHub activity graph' },
 ];
 
-export const DAILY_ACTIVITY: DailyActivityItem[] = [
-  { id: 'd1', label: 'Day 01', count: 4, note: 'Refactored API route validation' },
-  { id: 'd2', label: 'Day 02', count: 9, note: 'Exeku sandbox timeout checks' },
-  { id: 'd3', label: 'Day 03', count: 14, note: 'Contest leaderboard & test cases' },
-  { id: 'd4', label: 'Day 04', count: 0, note: 'Rest & architecture review' },
-  { id: 'd5', label: 'Day 05', count: 11, note: 'Rydar mobile telemetry state sync' },
-  { id: 'd6', label: 'Day 06', count: 21, note: 'Python 3 & C++ judge runner release' },
-  { id: 'd7', label: 'Day 07', count: 16, note: 'Automated Playwright E2E checks' },
-  { id: 'd8', label: 'Day 08', count: 6, note: 'Supabase RLS policy audit' },
-  { id: 'd9', label: 'Day 09', count: 3, note: 'Documentation & schema notes' },
-  { id: 'd10', label: 'Day 10', count: 12, note: 'Clerk session & role guards' },
-  { id: 'd11', label: 'Day 11', count: 19, note: 'n8n & Gemini content pipeline hooks' },
-  { id: 'd12', label: 'Day 12', count: 15, note: 'Responsive mobile viewport tuning' },
-  { id: 'd13', label: 'Day 13', count: 8, note: 'Docker container memory limits' },
-  { id: 'd14', label: 'Day 14', count: 0, note: 'Rest day' },
-  { id: 'd15', label: 'Day 15', count: 7, note: 'Portfolio Bento typography pass' },
-  { id: 'd16', label: 'Day 16', count: 13, note: 'Java & C compiler flags hardening' },
-  { id: 'd17', label: 'Day 17', count: 24, note: 'Exeku live contest sprint milestone' },
-  { id: 'd18', label: 'Day 18', count: 10, note: 'Gemini API workflow prompt cleanup' },
-  { id: 'd19', label: 'Day 19', count: 9, note: 'Unit test coverage expansion' },
-  { id: 'd20', label: 'Day 20', count: 17, note: 'Orange Bento GitHub README launch' },
-];
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+export const ACTIVITY_CALENDAR_CELLS: CalendarDayCell[] =
+  RAW_WEEKLY_MATRIX.flatMap((week, weekIndex) =>
+    week.days.map((count, dayIndex) => ({
+      id: `w${weekIndex}-d${dayIndex}`,
+      weekIndex,
+      dayIndex,
+      dateLabel: `${week.startDay} · ${DAY_NAMES[dayIndex]}`,
+      monthLabel: week.month,
+      count,
+      note: count === 0 ? 'Rest & planning day' : week.focus,
+    }))
+  );
+
+export const WEEKLY_TREND_POINTS: WeeklyTrendPoint[] = RAW_WEEKLY_MATRIX.map(
+  (week, weekIndex) => ({
+    weekIndex,
+    label: week.startDay,
+    monthLabel: week.month,
+    total: week.days.reduce((sum, n) => sum + n, 0),
+    maxDay: Math.max(...week.days),
+  })
+);
+
+export const CALENDAR_WEEK_COUNT = RAW_WEEKLY_MATRIX.length;
+
+export function getMonthColumnMarkers(): { month: string; weekIndex: number }[] {
+  const markers: { month: string; weekIndex: number }[] = [];
+  let lastMonth = '';
+  RAW_WEEKLY_MATRIX.forEach((week, weekIndex) => {
+    if (week.month !== lastMonth) {
+      markers.push({ month: week.month, weekIndex });
+      lastMonth = week.month;
+    }
+  });
+  return markers;
+}
+
+export function sumCalendarWindow(cells: CalendarDayCell[]): number {
+  return cells.reduce((sum, cell) => sum + cell.count, 0);
+}
+
+export function getPeakWeeklyTrend(
+  points: WeeklyTrendPoint[]
+): WeeklyTrendPoint | null {
+  if (points.length === 0) return null;
+  return points.reduce((best, current) =>
+    current.total > best.total ? current : best
+  );
+}
+
+export function getOrangeIntensityLevel(
+  count: number,
+  maxValue = 21
+): OrangeIntensity {
+  if (count <= 0 || maxValue <= 0) return 0;
+  if (count <= 4) return 1;
+  if (count <= 9) return 2;
+  if (count <= 15) return 3;
+  return 4;
+}
+
+export function buildTrendSvgPaths(
+  points: WeeklyTrendPoint[],
+  width: number,
+  height: number,
+  padX = 12,
+  padTop = 12,
+  padBottom = 16
+): { linePath: string; areaPath: string; coords: { x: number; y: number; point: WeeklyTrendPoint }[] } {
+  if (points.length === 0) {
+    return { linePath: '', areaPath: '', coords: [] };
+  }
+  const maxTotal = Math.max(...points.map((p) => p.total), 1);
+  const usableW = width - padX * 2;
+  const usableH = height - padTop - padBottom;
+  const baseY = height - padBottom;
+
+  const coords = points.map((point, idx) => {
+    const x =
+      points.length === 1
+        ? width / 2
+        : padX + (idx / (points.length - 1)) * usableW;
+    const y = baseY - (point.total / maxTotal) * usableH;
+    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), point };
+  });
+
+  const linePath = coords
+    .map((c, idx) => `${idx === 0 ? 'M' : 'L'} ${c.x} ${c.y}`)
+    .join(' ');
+  const areaPath = `${linePath} L ${coords[coords.length - 1].x} ${baseY} L ${coords[0].x} ${baseY} Z`;
+
+  return { linePath, areaPath, coords };
+}
 
 export const CORE_FOCUS: CoreFocusItem[] = [
   {
@@ -324,14 +412,14 @@ export const BENTO_SVG_CARDS = [
     title: 'Top Bento Dashboard Header',
     src: '/assets/bento/dashboard-hero.svg',
     href: 'https://silencioorgs.dev',
-    alt: 'Asnor Sumdad — Orange Bento Dashboard',
+    alt: 'Asnor Sumdad — Dark Orange Bento Dashboard',
   },
   {
     id: 'github-activity-bar',
-    title: 'Orange GitHub Activity Bar (Count per Box)',
+    title: 'GitHub Calendar Grid (Count per Square) + Orange Activity Graph',
     src: '/assets/bento/github-activity-bar.svg',
     href: 'https://github.com/SilencioOrgs',
-    alt: 'GitHub Activity Bar — Orange Bento Matrix with Activity Count per Box',
+    alt: 'GitHub Activity Calendar with Count per Square and Trend Graph',
   },
   {
     id: 'bento-focus-projects',
@@ -348,31 +436,6 @@ export const BENTO_SVG_CARDS = [
     alt: 'Technical Stack and Open for Work Bento Card',
   },
 ];
-
-export function sumMonthlyActivity(items: MonthlyActivityItem[]): number {
-  return items.reduce((sum, item) => sum + item.count, 0);
-}
-
-export function getPeakMonthlyActivity(
-  items: MonthlyActivityItem[]
-): MonthlyActivityItem | null {
-  if (items.length === 0) return null;
-  return items.reduce((best, current) =>
-    current.count > best.count ? current : best
-  );
-}
-
-export function getOrangeIntensityLevel(
-  count: number,
-  maxValue: number
-): OrangeIntensity {
-  if (count <= 0 || maxValue <= 0) return 0;
-  const ratio = count / maxValue;
-  if (ratio <= 0.3) return 1;
-  if (ratio <= 0.6) return 2;
-  if (ratio <= 0.85) return 3;
-  return 4;
-}
 
 export function filterSkillGroups(
   groups: SkillGroup[],

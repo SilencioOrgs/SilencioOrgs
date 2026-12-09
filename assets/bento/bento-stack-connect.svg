@@ -1,56 +1,56 @@
-<svg width="880" height="232" viewBox="0 0 880 232" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Technical Stack and Open for Work Connect Bento Card">
+<svg width="880" height="232" viewBox="0 0 880 232" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Technical Stack and Open for Work Dark Bento Card">
   <!-- Left Bento Box: Technical Stack Matrix -->
-  <rect x="4" y="4" width="592" height="224" rx="22" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
-  <text x="28" y="34" fill="#EA580C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">
+  <rect x="4" y="4" width="592" height="224" rx="22" fill="#161B22" stroke="#30363D" stroke-width="1.5" />
+  <text x="28" y="34" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">
     TECHNICAL STACK · 35 TOOLS ACROSS 5 TRACKS
   </text>
 
   <!-- Row 1 -->
-  <text x="26" y="64" fill="#C2410C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">LANGUAGES</text>
-  <text x="132" y="64" fill="#18181B" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">TypeScript · JavaScript · Python · PHP · SQL · Rust · HTML5 · CSS3</text>
-  <line x1="26" y1="76" x2="572" y2="76" stroke="#F4F4F5" />
+  <text x="26" y="64" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">LANGUAGES</text>
+  <text x="132" y="64" fill="#E6EDF3" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">TypeScript · JavaScript · Python · PHP · SQL · Rust · HTML5 · CSS3</text>
+  <line x1="26" y1="76" x2="572" y2="76" stroke="#21262D" />
 
   <!-- Row 2 -->
-  <text x="26" y="99" fill="#C2410C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">UI &amp; MOBILE</text>
-  <text x="132" y="99" fill="#18181B" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">React · Next.js · Tailwind · Three.js · Flutter · React Native · Capacitor · Tauri</text>
-  <line x1="26" y1="111" x2="572" y2="111" stroke="#F4F4F5" />
+  <text x="26" y="99" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">UI &amp; MOBILE</text>
+  <text x="132" y="99" fill="#E6EDF3" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">React · Next.js · Tailwind · Three.js · Flutter · React Native · Capacitor · Tauri</text>
+  <line x1="26" y1="111" x2="572" y2="111" stroke="#21262D" />
 
   <!-- Row 3 -->
-  <text x="26" y="134" fill="#C2410C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">BACKEND &amp; DB</text>
-  <text x="132" y="134" fill="#18181B" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">Node.js · FastAPI · Django · PostgreSQL · MySQL · SQLite</text>
-  <line x1="26" y1="146" x2="572" y2="146" stroke="#F4F4F5" />
+  <text x="26" y="134" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">BACKEND &amp; DB</text>
+  <text x="132" y="134" fill="#E6EDF3" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">Node.js · FastAPI · Django · PostgreSQL · MySQL · SQLite</text>
+  <line x1="26" y1="146" x2="572" y2="146" stroke="#21262D" />
 
   <!-- Row 4 -->
-  <text x="26" y="169" fill="#C2410C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">CLOUD &amp; OPS</text>
-  <text x="132" y="169" fill="#18181B" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">Supabase · Firebase · Clerk · Vercel · Cloudflare · Docker · Linux · Git · GitHub</text>
-  <line x1="26" y1="181" x2="572" y2="181" stroke="#F4F4F5" />
+  <text x="26" y="169" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">CLOUD &amp; OPS</text>
+  <text x="132" y="169" fill="#E6EDF3" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">Supabase · Firebase · Clerk · Vercel · Cloudflare · Docker · Linux · Git · GitHub</text>
+  <line x1="26" y1="181" x2="572" y2="181" stroke="#21262D" />
 
   <!-- Row 5 -->
-  <text x="26" y="205" fill="#C2410C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">AI &amp; AGENTS</text>
-  <text x="132" y="205" fill="#18181B" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">Gemini API · Ollama · Claude Code · n8n</text>
+  <text x="26" y="205" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">AI &amp; AGENTS</text>
+  <text x="132" y="205" fill="#E6EDF3" font-family="'Segoe UI', sans-serif" font-size="11.2" font-weight="600">Gemini API · Ollama · Claude Code · n8n</text>
 
   <!-- Right Bento Box: Open for Work / Connect -->
-  <rect x="608" y="4" width="268" height="224" rx="22" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" />
-  <text x="630" y="34" fill="#EA580C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">
+  <rect x="608" y="4" width="268" height="224" rx="22" fill="#1F150E" stroke="#9A3412" stroke-width="1.5" />
+  <text x="630" y="34" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">
     OPEN FOR WORK · LAGUNA, PH
   </text>
-  <text x="630" y="68" fill="#18181B" font-family="'Segoe UI', sans-serif" font-size="19" font-weight="800">
+  <text x="630" y="68" fill="#F0F6FC" font-family="'Segoe UI', sans-serif" font-size="19" font-weight="800">
     Let's build something.
   </text>
-  <text x="630" y="92" fill="#52525B" font-family="'Segoe UI', sans-serif" font-size="12">
+  <text x="630" y="92" fill="#C9D1D9" font-family="'Segoe UI', sans-serif" font-size="12">
     Available for Software Engineering
   </text>
-  <text x="630" y="109" fill="#52525B" font-family="'Segoe UI', sans-serif" font-size="12">
+  <text x="630" y="109" fill="#C9D1D9" font-family="'Segoe UI', sans-serif" font-size="12">
     internships, OJT, &amp; collaborations.
   </text>
 
   <rect x="630" y="130" width="224" height="34" rx="10" fill="#F97316" />
-  <text x="742" y="151" text-anchor="middle" fill="#18181B" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="800">
+  <text x="742" y="151" text-anchor="middle" fill="#0D1117" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="800">
     Visit silencioorgs.dev ↗
   </text>
 
-  <rect x="630" y="174" width="224" height="34" rx="10" fill="#FFFFFF" stroke="#FDBA74" />
-  <text x="742" y="195" text-anchor="middle" fill="#9A3412" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700">
+  <rect x="630" y="174" width="224" height="34" rx="10" fill="#0D1117" stroke="#7C2D12" />
+  <text x="742" y="195" text-anchor="middle" fill="#FDBA74" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700">
     asnor023@gmail.com
   </text>
 </svg>
