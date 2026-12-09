@@ -30,6 +30,7 @@ query($login: String!) {
           contributionDays {
             date
             contributionCount
+            contributionLevel
             weekday
           }
         }
@@ -72,7 +73,21 @@ export function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
-export function getOrangeIntensityLevel(count) {
+const GITHUB_LEVEL_MAP = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+};
+
+export function getOrangeIntensityLevel(count, contributionLevel) {
+  if (
+    typeof contributionLevel === 'string' &&
+    Object.prototype.hasOwnProperty.call(GITHUB_LEVEL_MAP, contributionLevel)
+  ) {
+    return GITHUB_LEVEL_MAP[contributionLevel];
+  }
   if (count <= 0) return 0;
   if (count <= 4) return 1;
   if (count <= 9) return 2;
@@ -146,11 +161,13 @@ export function normalizeFullYearCalendar(username, calendar) {
     for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
       const slotDay = daysBySlot[dayIndex];
       const count = slotDay ? sanitizeCount(slotDay.contributionCount) : 0;
+      const level = getOrangeIntensityLevel(count, slotDay?.contributionLevel);
       weekTotal += count;
       cells.push({
         weekIndex,
         dayIndex,
         count,
+        level,
         present: Boolean(slotDay),
       });
     }
@@ -249,7 +266,7 @@ function filterSpacedMonthMarkers(markers, getX, minSpacingPx = 30) {
 
 /**
  * Renders the compact 880x364 dark-mode GitHub Bento card showing ALL 52–53 weeks
- * with the exact activity count inside every little square and the orange trend graph below.
+ * as clean contribution squares plus the weekly trend graph below.
  */
 export function renderFullYearActivitySvg(data) {
   const safeHandle = escapeXml(`@${resolveGitHubUsername(data.username)}`);
@@ -258,15 +275,14 @@ export function renderFullYearActivitySvg(data) {
   );
 
   const weeksCount = Math.max(1, data.weeksCount);
-  const startX = 46;
-  const rightEdge = 856;
-  const gridWidth = rightEdge - startX; // 810px
-  const cellW = weeksCount > 40 ? 13.6 : 24;
-  const cellH = 14.2;
+  const startX = 48;
+  const rightEdge = 854;
+  const gridWidth = rightEdge - startX; // 806px
+  const cellSize = weeksCount > 40 ? 12.4 : 20;
   const colStep =
-    weeksCount === 1 ? 0 : (gridWidth - cellW) / (weeksCount - 1);
-  const startY = 68;
-  const rowStep = 16.5;
+    weeksCount === 1 ? 0 : (gridWidth - cellSize) / (weeksCount - 1);
+  const startY = 70;
+  const rowStep = 15.6;
 
   const calendarMonths = filterSpacedMonthMarkers(
     data.monthMarkers,
@@ -286,15 +302,13 @@ export function renderFullYearActivitySvg(data) {
     .map((cell) => {
       const x = startX + cell.weekIndex * colStep;
       const y = startY + cell.dayIndex * rowStep;
-      const level = getOrangeIntensityLevel(cell.count);
+      const level =
+        typeof cell.level === 'number'
+          ? cell.level
+          : getOrangeIntensityLevel(cell.count);
       const colors = SVG_SQUARE_PALETTE[level];
-      const countText = cell.count > 99 ? '99+' : String(cell.count);
-      const fontSize =
-        countText.length >= 3 ? '5.3' : countText.length === 2 ? '6.6' : '7.5';
-      const textX = (x + cellW / 2).toFixed(1);
-      const textY = (y + (countText.length >= 3 ? 9.1 : 9.6)).toFixed(1);
 
-      return `    <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellW.toFixed(1)}" height="${cellH.toFixed(1)}" rx="3" fill="${colors.fill}" stroke="${colors.stroke}" stroke-width="0.75" /><text x="${textX}" y="${textY}" font-size="${fontSize}" fill="${colors.text}">${countText}</text>`;
+      return `    <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize.toFixed(1)}" height="${cellSize.toFixed(1)}" rx="3" fill="${colors.fill}" stroke="${colors.stroke}" stroke-width="0.75" />`;
     })
     .join('\n');
 
@@ -372,7 +386,7 @@ export function renderFullYearActivitySvg(data) {
     )
     .join('\n');
 
-  return `<svg width="880" height="364" viewBox="0 0 880 364" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full-Year GitHub Activity Calendar with Count per Square and Trend Graph">
+  return `<svg width="880" height="364" viewBox="0 0 880 364" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full-Year GitHub Activity Calendar and Weekly Trend Graph">
   <defs>
     <linearGradient id="activityAreaGrad" x1="0" y1="242" x2="0" y2="326" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#40916C" stop-opacity="0.26" />
@@ -401,12 +415,12 @@ export function renderFullYearActivitySvg(data) {
 
   <!-- Full-Year Month Headers & Day Labels -->
 ${monthHeaderLines}
-  <text x="20" y="94.5" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.2" font-weight="600">Mon</text>
-  <text x="20" y="127.5" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.2" font-weight="600">Wed</text>
-  <text x="20" y="160.5" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.2" font-weight="600">Fri</text>
+  <text x="20" y="94.8" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.2" font-weight="600">Mon</text>
+  <text x="20" y="126.0" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.2" font-weight="600">Wed</text>
+  <text x="20" y="157.2" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.2" font-weight="600">Fri</text>
 
-  <!-- Full-Year 7-Row x ${weeksCount}-Week Contribution Grid (Count Inside Every Square) -->
-  <g font-family="${FONT_MONO}" font-weight="700" text-anchor="middle">
+  <!-- Full-Year 7-Row x ${weeksCount}-Week Contribution Grid -->
+  <g>
 ${squareLines}
   </g>
 

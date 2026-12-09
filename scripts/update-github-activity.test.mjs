@@ -39,7 +39,15 @@ test('normalizes a full 53-week GitHub year and renders compact numbered SVG', (
         date: new Date(Date.UTC(2025, 11, 7) + (w * 7 + d) * 86400000)
           .toISOString()
           .slice(0, 10),
-        contributionCount: w === 45 && d === 2 ? 120 : d,
+        contributionCount: w === 45 && d === 2 ? 120 : w === 45 && d === 3 ? 27 : d,
+        contributionLevel:
+          w === 45 && d === 2
+            ? 'FOURTH_QUARTILE'
+            : w === 45 && d === 3
+              ? 'FIRST_QUARTILE'
+              : d === 0
+                ? 'NONE'
+                : 'FIRST_QUARTILE',
         weekday: d,
       })),
     })),
@@ -48,8 +56,13 @@ test('normalizes a full 53-week GitHub year and renders compact numbered SVG', (
   const normalized = normalizeFullYearCalendar('SilencioOrgs', heavyCalendar);
   const heavySvg = renderFullYearActivitySvg(normalized);
   assert.ok(heavySvg.includes('1,879 contributions in the past year'));
-  assert.ok(heavySvg.includes('>99+</text>'));
+  assert.ok(heavySvg.includes('width="12.4" height="12.4" rx="3" fill="#122D21" stroke="#1E4D38" stroke-width="0.75" />'));
+  assert.equal(heavySvg.includes('>99+</text>'), false);
+  const gridBlock = heavySvg.match(/<g>([\s\S]*?)<\/g>/)?.[1] ?? '';
+  assert.equal(gridBlock.includes('<text'), false);
   assert.equal(getOrangeIntensityLevel(0), 0);
+  assert.equal(getOrangeIntensityLevel(27, 'FIRST_QUARTILE'), 1);
+  assert.equal(getOrangeIntensityLevel(120, 'FOURTH_QUARTILE'), 4);
   assert.equal(getOrangeIntensityLevel(120), 4);
 });
 
@@ -71,6 +84,8 @@ test('verifies README.md and all 4 dark bento SVGs stay free of About and ToonFo
   assert.equal(/^#{1,4}\s+about\b/im.test(readme), false);
   assert.equal(/toonforge/i.test(readme), false);
   assert.equal(/toonforge/i.test(focus), false);
+  assert.ok(readme.includes('href="https://exeku.tech"'));
+  assert.equal(readme.includes('github.com/SilencioOrgs/exeku'), false);
   assert.ok(hero.includes('#161B22'));
   assert.ok(focus.includes('#161B22'));
   assert.ok(stack.includes('#161B22'));
