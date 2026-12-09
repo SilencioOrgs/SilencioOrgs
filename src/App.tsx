@@ -1,35 +1,49 @@
 import { useState } from 'react';
+import { Check, Copy, Download } from 'lucide-react';
 import readmeRaw from '../README.md?raw';
-import { GitHubActivityBento } from './components/GitHubActivityBento';
-import { Header } from './components/Header';
-import { ProjectModal } from './components/ProjectModal';
-import { ProjectsAndFocusRow } from './components/ProjectsAndFocusRow';
-import { ReadmeViewer } from './components/ReadmeViewer';
-import { SkillsBento } from './components/SkillsBento';
-import { TopBentoRow } from './components/TopBentoRow';
-import { PROFILE, type ProjectItem } from './utils/profileData';
 
-type WorkspaceMode = 'dashboard' | 'preview' | 'raw';
+const BENTO_CARDS = [
+  {
+    id: 'dashboard-hero',
+    src: '/assets/bento/dashboard-hero.svg',
+    href: 'https://silencioorgs.dev',
+    alt: 'Asnor Sumdad — Dark Orange Bento Dashboard',
+  },
+  {
+    id: 'github-activity-bar',
+    src: '/assets/bento/github-activity-bar.svg',
+    href: 'https://github.com/SilencioOrgs',
+    alt: 'Full-Year GitHub Activity Calendar with Count per Square and Trend Graph',
+  },
+  {
+    id: 'bento-focus-projects',
+    src: '/assets/bento/bento-focus-projects.svg',
+    href: 'https://github.com/SilencioOrgs/exeku',
+    alt: 'Core Focus and Featured Builds Bento Grid',
+  },
+  {
+    id: 'bento-stack-connect',
+    src: '/assets/bento/bento-stack-connect.svg',
+    href: 'https://silencioorgs.dev',
+    alt: 'Technical Stack and Open for Work Bento Card',
+  },
+];
 
 export function App() {
-  const [mode, setMode] = useState<WorkspaceMode>('dashboard');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
-    null
-  );
-  const [copiedReadme, setCopiedReadme] = useState(false);
+  const [view, setView] = useState<'preview' | 'raw'>('preview');
+  const [copied, setCopied] = useState(false);
 
-  const handleCopyReadme = async () => {
+  const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(readmeRaw);
-      setCopiedReadme(true);
-      window.setTimeout(() => setCopiedReadme(false), 2200);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCopiedReadme(true);
-      window.setTimeout(() => setCopiedReadme(false), 2200);
+      setCopied(false);
     }
   };
 
-  const handleDownloadReadme = () => {
+  const handleDownload = () => {
     const blob = new Blob([readmeRaw], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -37,155 +51,106 @@ export function App() {
     link.download = 'README.md';
     document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
+    link.remove();
     URL.revokeObjectURL(url);
   };
 
-  const handleNavigateSection = (sectionId: string) => {
-    if (mode !== 'dashboard') {
-      setMode('dashboard');
-      window.setTimeout(() => {
-        document
-          .getElementById(sectionId)
-          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-      return;
-    }
-    document
-      .getElementById(sectionId)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
-    <div className="min-h-screen bg-[#0D1117] text-[#F0F6FC]">
-      <Header
-        copiedReadme={copiedReadme}
-        onCopyReadme={handleCopyReadme}
-        onNavigateSection={handleNavigateSection}
-      />
-
-      <main className="mx-auto max-w-[1280px] px-5 py-6 md:px-8 md:py-8">
-        {/* Workspace View Switcher */}
-        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div
-            role="tablist"
-            aria-label="Workspace view"
-            className="grid w-full grid-cols-3 items-center gap-1 rounded-2xl border border-[#30363D] bg-[#161B22] p-1 sm:inline-flex sm:w-auto sm:self-start"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'dashboard'}
-              onClick={() => setMode('dashboard')}
-              className={`min-h-[38px] rounded-xl px-2 py-1.5 text-center text-[11px] font-semibold transition-colors duration-150 whitespace-nowrap sm:px-3.5 sm:text-xs cursor-pointer ${
-                mode === 'dashboard'
-                  ? 'bg-orange-500 text-[#0D1117] font-bold'
-                  : 'text-[#8B949E] hover:text-[#F0F6FC]'
-              }`}
+    <div className="min-h-screen bg-[#0D1117] text-[#E6EDF3]">
+      <header className="sticky top-0 z-30 border-b border-[#21262D] bg-[#0D1117]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 md:px-6">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-sm font-bold text-[#F0F6FC]">
+              SilencioOrgs/README.md
+            </span>
+            <div
+              role="tablist"
+              aria-label="README view"
+              className="inline-flex rounded-xl border border-[#30363D] bg-[#161B22] p-0.5 text-xs font-semibold"
             >
-              Dashboard
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'preview'}
-              onClick={() => setMode('preview')}
-              className={`min-h-[38px] rounded-xl px-2 py-1.5 text-center text-[11px] font-semibold transition-colors duration-150 whitespace-nowrap sm:px-3.5 sm:text-xs cursor-pointer ${
-                mode === 'preview'
-                  ? 'bg-orange-500 text-[#0D1117] font-bold'
-                  : 'text-[#8B949E] hover:text-[#F0F6FC]'
-              }`}
-            >
-              README.md
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'raw'}
-              onClick={() => setMode('raw')}
-              className={`min-h-[38px] rounded-xl px-2 py-1.5 text-center text-[11px] font-semibold transition-colors duration-150 whitespace-nowrap sm:px-3.5 sm:text-xs cursor-pointer ${
-                mode === 'raw'
-                  ? 'bg-orange-500 text-[#0D1117] font-bold'
-                  : 'text-[#8B949E] hover:text-[#F0F6FC]'
-              }`}
-            >
-              Raw .md
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === 'preview'}
+                onClick={() => setView('preview')}
+                className={`rounded-lg px-3 py-1.5 transition-colors cursor-pointer ${
+                  view === 'preview'
+                    ? 'bg-orange-500 text-[#0D1117]'
+                    : 'text-[#8B949E] hover:text-[#F0F6FC]'
+                }`}
+              >
+                Preview
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === 'raw'}
+                onClick={() => setView('raw')}
+                className={`rounded-lg px-3 py-1.5 transition-colors cursor-pointer ${
+                  view === 'raw'
+                    ? 'bg-orange-500 text-[#0D1117]'
+                    : 'text-[#8B949E] hover:text-[#F0F6FC]'
+                }`}
+              >
+                Raw .md
+              </button>
+            </div>
           </div>
 
-          <p className="text-xs text-[#8B949E]">
-            GitHub Dark Bento · Modeled on{' '}
-            <a
-              href={PROFILE.links.portfolio}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-orange-400 underline decoration-orange-500/40 underline-offset-4 hover:text-orange-300"
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2 text-xs font-bold text-[#0D1117] transition-colors hover:bg-orange-400 cursor-pointer"
             >
-              {PROFILE.links.portfolioLabel}
-            </a>
-          </p>
+              {copied ? (
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>{copied ? 'Copied README.md' : 'Copy README.md'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDownload}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#30363D] bg-[#161B22] px-3.5 py-2 text-xs font-semibold text-orange-300 transition-colors hover:border-orange-500 cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Download</span>
+            </button>
+          </div>
         </div>
+      </header>
 
-        {mode === 'dashboard' ? (
-          <div className="space-y-4">
-            <TopBentoRow
-              onSelectProject={setSelectedProject}
-              onOpenReadmePreview={() => setMode('preview')}
-            />
-            <GitHubActivityBento />
-            <ProjectsAndFocusRow onSelectProject={setSelectedProject} />
-            <SkillsBento />
+      <main className="mx-auto max-w-5xl px-4 py-8 md:px-6">
+        {view === 'preview' ? (
+          <div className="mx-auto max-w-[920px] rounded-2xl border border-[#30363D] bg-[#0D1117] p-4 md:p-7">
+            <div className="space-y-4">
+              {BENTO_CARDS.map((card) => (
+                <a
+                  key={card.id}
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block transition-transform duration-150 hover:-translate-y-0.5"
+                >
+                  <img
+                    src={card.src}
+                    alt={card.alt}
+                    className="block w-full rounded-2xl"
+                  />
+                </a>
+              ))}
+            </div>
           </div>
         ) : (
-          <ReadmeViewer
-            mode={mode}
-            rawMarkdown={readmeRaw}
-            copiedReadme={copiedReadme}
-            onCopyReadme={handleCopyReadme}
-            onDownloadReadme={handleDownloadReadme}
-            onBackToDashboard={() => setMode('dashboard')}
-          />
+          <div className="mx-auto max-w-[920px] overflow-x-auto rounded-2xl border border-[#30363D] bg-[#161B22] p-5 md:p-6">
+            <pre className="font-mono text-xs leading-relaxed text-[#E6EDF3] whitespace-pre">
+              <code>{readmeRaw}</code>
+            </pre>
+          </div>
         )}
       </main>
-
-      <footer className="mt-8 border-t border-[#21262D] py-6">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-5 text-xs text-[#8B949E] sm:flex-row sm:items-center sm:justify-between md:px-8">
-          <p>
-            {PROFILE.name} · {PROFILE.institution}
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href={PROFILE.links.portfolio}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-[#C9D1D9] hover:text-orange-400"
-            >
-              {PROFILE.links.portfolioLabel}
-            </a>
-            <span aria-hidden="true">·</span>
-            <a
-              href={PROFILE.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-[#C9D1D9] hover:text-orange-400"
-            >
-              LinkedIn
-            </a>
-            <span aria-hidden="true">·</span>
-            <a
-              href={`mailto:${PROFILE.links.email}`}
-              className="font-mono font-medium text-[#C9D1D9] hover:text-orange-400"
-            >
-              {PROFILE.links.email}
-            </a>
-          </div>
-        </div>
-      </footer>
-
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </div>
   );
 }

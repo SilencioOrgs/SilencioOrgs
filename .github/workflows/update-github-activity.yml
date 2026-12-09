@@ -4,6 +4,9 @@ on:
   schedule:
     # Runs daily at 00:00 UTC (08:00 AM GMT+8)
     - cron: '0 0 * * *'
+  push:
+    paths:
+      - 'scripts/update-github-activity.mjs'
   workflow_dispatch:
 
 permissions:
@@ -21,11 +24,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Generate real GitHub activity SVG
+      - name: Generate full-year GitHub activity SVG
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
           GITHUB_USERNAME: ${{ vars.GITHUB_USERNAME || 'SilencioOrgs' }}
-        run: npx --yes tsx scripts/update-github-activity.ts
+        run: node scripts/update-github-activity.mjs
 
       - name: Commit updated SVG if changed
         run: |
@@ -35,6 +38,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to github-activity-bar.svg"
           else
-            git commit -m "chore: refresh GitHub activity bento SVG"
+            git commit -m "chore: refresh full-year GitHub activity bento SVG"
             git push
           fi
