@@ -1,77 +1,80 @@
-<svg width="880" height="264" viewBox="0 0 880 264" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core Focus and Featured Builds Multi-Color Dark Bento Grid">
-  <!-- Left Bento Box: Core Focus (4 Disciplines — Larpr Multi-Color Coding) -->
+<svg width="880" height="264" viewBox="0 0 880 264" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core Focus and Featured Builds Minimal Dark Bento Grid">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;family=Urbanist:wght@700;800&amp;display=swap');
+      svg { width: 100%; height: 100%; }
+    </style>
+  </defs>
+
+  <!-- Left Bento Box: Core Focus (4 Disciplines — Minimal Palette) -->
   <rect x="4" y="4" width="444" height="256" rx="22" fill="#161B22" stroke="#30363D" stroke-width="1.5" />
-  <text x="28" y="34" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">
+  <text x="28" y="34" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6">
     CORE FOCUS · 04 DISCIPLINES
   </text>
 
-  <!-- Focus Tile 01 (Blue) -->
+  <!-- Focus Tile 01 -->
   <rect x="24" y="48" width="198" height="94" rx="14" fill="#0D1117" stroke="#30363D" />
-  <circle cx="42" cy="66" r="3.5" fill="#3F96F3" />
-  <text x="52" y="70" fill="#60A5FA" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">01 · WEB</text>
-  <text x="38" y="92" fill="#F0F6FC" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800">Full-Stack Web</text>
-  <text x="38" y="112" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="11">TypeScript · React · Next.js</text>
-  <text x="38" y="128" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="11">Node.js · FastAPI · Django</text>
+  <text x="38" y="70" fill="#74C69D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">01 · WEB</text>
+  <text x="38" y="92" fill="#E6EDF3" font-family="'Urbanist', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="-0.3">Full-Stack Web</text>
+  <text x="38" y="112" fill="#8B949E" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.8" font-weight="500">TypeScript · React · Next.js</text>
+  <text x="38" y="128" fill="#8B949E" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.8" font-weight="500">Node.js · FastAPI · Django</text>
 
-  <!-- Focus Tile 02 (Green) -->
+  <!-- Focus Tile 02 -->
   <rect x="232" y="48" width="196" height="94" rx="14" fill="#0D1117" stroke="#30363D" />
-  <circle cx="250" cy="66" r="3.5" fill="#3AA65E" />
-  <text x="260" y="70" fill="#56D364" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">02 · MOBILE</text>
-  <text x="246" y="92" fill="#F0F6FC" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800">Cross-Platform</text>
-  <text x="246" y="112" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="11">Flutter · React Native</text>
-  <text x="246" y="128" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="11">Capacitor · Native Bridges</text>
+  <text x="246" y="70" fill="#74C69D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">02 · MOBILE</text>
+  <text x="246" y="92" fill="#E6EDF3" font-family="'Urbanist', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="-0.3">Cross-Platform</text>
+  <text x="246" y="112" fill="#8B949E" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.8" font-weight="500">Flutter · React Native</text>
+  <text x="246" y="128" fill="#8B949E" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.8" font-weight="500">Capacitor · Native Bridges</text>
 
-  <!-- Focus Tile 03 (Purple) -->
+  <!-- Focus Tile 03 -->
   <rect x="24" y="152" width="198" height="92" rx="14" fill="#0D1117" stroke="#30363D" />
-  <circle cx="42" cy="170" r="3.5" fill="#8B5CF6" />
-  <text x="52" y="174" fill="#A78BFA" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">03 · AI &amp; AGENTS</text>
-  <text x="38" y="196" fill="#F0F6FC" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800">AI &amp; Automation</text>
-  <text x="38" y="216" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="11">Gemini API · Ollama LLMs</text>
-  <text x="38" y="232" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="11">Claude Code · n8n Pipelines</text>
+  <text x="38" y="174" fill="#74C69D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">03 · AI &amp; AGENTS</text>
+  <text x="38" y="196" fill="#E6EDF3" font-family="'Urbanist', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="-0.3">AI &amp; Automation</text>
+  <text x="38" y="216" fill="#8B949E" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.8" font-weight="500">Gemini API · Ollama LLMs</text>
+  <text x="38" y="232" fill="#8B949E" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.8" font-weight="500">Claude Code · n8n Pipelines</text>
 
-  <!-- Focus Tile 04 (Terracotta Orange) -->
+  <!-- Focus Tile 04 -->
   <rect x="232" y="152" width="196" height="92" rx="14" fill="#0D1117" stroke="#30363D" />
-  <circle cx="250" cy="170" r="3.5" fill="#E96E3A" />
-  <text x="260" y="174" fill="#F28B5E" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">04 · SYSTEMS</text>
-  <text x="246" y="196" fill="#F0F6FC" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800">Systems &amp; Ops</text>
-  <text x="246" y="216" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="11">Linux · Docker · REST APIs</text>
-  <text x="246" y="232" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="11">Git Workflows · Edge Hosting</text>
+  <text x="246" y="174" fill="#74C69D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">04 · SYSTEMS</text>
+  <text x="246" y="196" fill="#E6EDF3" font-family="'Urbanist', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="-0.3">Systems &amp; Ops</text>
+  <text x="246" y="216" fill="#8B949E" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.8" font-weight="500">Linux · Docker · REST APIs</text>
+  <text x="246" y="232" fill="#8B949E" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.8" font-weight="500">Git Workflows · Edge Hosting</text>
 
   <!-- Right Bento Box: Featured Build & Catalog -->
   <rect x="460" y="4" width="416" height="256" rx="22" fill="#161B22" stroke="#30363D" stroke-width="1.5" />
-  <text x="484" y="34" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">
+  <text x="484" y="34" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6">
     SELECTED WORK · FLAGSHIP &amp; CATALOG
   </text>
 
-  <!-- Flagship Project: Exeku (Restrained Terracotta Accent) -->
+  <!-- Flagship Project: Exeku (Restrained Muted Terracotta Accent) -->
   <rect x="480" y="48" width="376" height="94" rx="14" fill="#0D1117" stroke="#30363D" />
-  <rect x="480" y="60" width="3.5" height="70" rx="1.75" fill="#E96E3A" />
-  <text x="498" y="72" fill="#E96E3A" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">
+  <rect x="480" y="60" width="3" height="70" rx="1.5" fill="#D97746" />
+  <text x="498" y="72" fill="#D97746" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700">
     SilencioOrgs/exeku · CLASSROOM CONTEST PLATFORM
   </text>
-  <text x="498" y="96" fill="#F0F6FC" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800">
+  <text x="498" y="96" fill="#E6EDF3" font-family="'Urbanist', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.4">
     Exeku
   </text>
-  <text x="498" y="114" fill="#C9D1D9" font-family="'Segoe UI', sans-serif" font-size="10.8">
+  <text x="498" y="114" fill="#C9D1D9" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.1" font-weight="500">
     Code editor, isolated sandbox (Python 3, Java, C++, C) &amp; auto-judge.
   </text>
-  <text x="498" y="131" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="8.4">
+  <text x="498" y="131" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500">
     Next.js · React 19 · TS · Tailwind · Supabase · Clerk · Three.js
   </text>
 
-  <!-- Selected Work Deck (Sky Blue Accent) -->
+  <!-- Selected Work Deck (Muted Sage Accent) -->
   <rect x="480" y="152" width="376" height="92" rx="14" fill="#0D1117" stroke="#30363D" />
-  <rect x="480" y="164" width="3.5" height="68" rx="1.75" fill="#3F96F3" />
-  <text x="498" y="175" fill="#60A5FA" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">
+  <rect x="480" y="164" width="3" height="68" rx="1.5" fill="#40916C" />
+  <text x="498" y="175" fill="#74C69D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700">
     PORTFOLIO DECK · 9 SHIPPED BUILDS AT SILENCIOORGS.DEV
   </text>
-  <text x="498" y="198" fill="#F0F6FC" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">
+  <text x="498" y="198" fill="#E6EDF3" font-family="'Urbanist', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.3">
     Selected Work Catalog
   </text>
-  <text x="498" y="216" fill="#C9D1D9" font-family="'Segoe UI', sans-serif" font-size="10.8">
+  <text x="498" y="216" fill="#C9D1D9" font-family="'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="10.6" font-weight="500">
     Ate Ai's Kitchen · ChadGPT Tone Profiler · Rydar Telemetry
   </text>
-  <text x="498" y="233" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="600">
+  <text x="498" y="233" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600">
     AI Facebook Content Automation · Full-Stack &amp; Mobile Apps
   </text>
 </svg>

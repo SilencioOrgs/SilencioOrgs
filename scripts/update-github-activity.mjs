@@ -40,12 +40,19 @@ query($login: String!) {
 `;
 
 const SVG_SQUARE_PALETTE = {
-  0: { fill: '#1C2128', stroke: '#30363D', text: '#525A65' },
-  1: { fill: '#0E4429', stroke: '#166534', text: '#86EFAC' },
-  2: { fill: '#1B6B3B', stroke: '#238636', text: '#DCFCE7' },
-  3: { fill: '#2EA043', stroke: '#3AA65E', text: '#FFFFFF' },
-  4: { fill: '#56D364', stroke: '#86EFAC', text: '#0D1117' },
+  0: { fill: '#1C2128', stroke: '#30363D', text: '#4E5660' },
+  1: { fill: '#122D21', stroke: '#1E4D38', text: '#74C69D' },
+  2: { fill: '#1C4B35', stroke: '#2D6A4F', text: '#B7E4C7' },
+  3: { fill: '#2D6A4F', stroke: '#40916C', text: '#ECFDF5' },
+  4: { fill: '#40916C', stroke: '#74C69D', text: '#0D1117' },
 };
+
+const FONT_DISPLAY =
+  "'Urbanist', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif";
+const FONT_SANS =
+  "'Inter', 'Urbanist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif";
+const FONT_MONO =
+  "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
 export function isValidGitHubUsername(username) {
   return GITHUB_USERNAME_REGEX.test(String(username ?? '').trim());
@@ -270,7 +277,7 @@ export function renderFullYearActivitySvg(data) {
   const monthHeaderLines = calendarMonths
     .map(
       (m) =>
-        `  <text x="${m.x.toFixed(1)}" y="59" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="9" font-weight="600">${escapeXml(m.month)}</text>`
+        `  <text x="${m.x.toFixed(1)}" y="59" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.8" font-weight="600">${escapeXml(m.month)}</text>`
     )
     .join('\n');
 
@@ -334,9 +341,9 @@ export function renderFullYearActivitySvg(data) {
   const circleLines = graphCoords
     .map((c) => {
       if (peakCoord && c.point.weekIndex === peakCoord.point.weekIndex) {
-        return `  <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="#E96E3A" stroke="#0D1117" stroke-width="2" />`;
+        return `  <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="#D97746" stroke="#0D1117" stroke-width="2" />`;
       }
-      return `  <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="1.9" fill="#3AA65E" />`;
+      return `  <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="1.9" fill="#52B788" />`;
     })
     .join('\n');
 
@@ -361,73 +368,77 @@ export function renderFullYearActivitySvg(data) {
   const xAxisMonthLines = graphMonths
     .map(
       (m) =>
-        `  <text x="${m.x.toFixed(1)}" y="342" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="8.8">${escapeXml(m.month)}</text>`
+        `  <text x="${m.x.toFixed(1)}" y="342" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.6">${escapeXml(m.month)}</text>`
     )
     .join('\n');
 
   return `<svg width="880" height="364" viewBox="0 0 880 364" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full-Year GitHub Activity Calendar with Count per Square and Trend Graph">
   <defs>
     <linearGradient id="activityAreaGrad" x1="0" y1="242" x2="0" y2="326" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3AA65E" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#3AA65E" stop-opacity="0.02" />
+      <stop offset="0%" stop-color="#40916C" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#40916C" stop-opacity="0.02" />
     </linearGradient>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;family=Urbanist:wght@700;800&amp;display=swap');
+      svg { width: 100%; height: 100%; }
+    </style>
   </defs>
 
   <!-- Outer Dark GitHub Bento Card -->
   <rect x="4" y="4" width="872" height="356" rx="20" fill="#161B22" stroke="#30363D" stroke-width="1.5" />
 
   <!-- Header -->
-  <text x="24" y="34" fill="#F0F6FC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.4">
+  <text x="24" y="34" fill="#F0F6FC" font-family="${FONT_DISPLAY}" font-size="18" font-weight="800" letter-spacing="-0.4">
     GitHub Activity
   </text>
-  <text x="166" y="34" fill="#56D364" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700">
+  <text x="166" y="34" fill="#74C69D" font-family="${FONT_MONO}" font-size="11.2" font-weight="600">
     ${annualText}
   </text>
   <rect x="744" y="16" width="112" height="26" rx="8" fill="#0D1117" stroke="#30363D" />
-  <text x="800" y="33" text-anchor="middle" fill="#60A5FA" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.8" font-weight="700">
+  <text x="800" y="33" text-anchor="middle" fill="#C9D1D9" font-family="${FONT_MONO}" font-size="10.4" font-weight="600">
     ${safeHandle}
   </text>
 
   <!-- Full-Year Month Headers & Day Labels -->
 ${monthHeaderLines}
-  <text x="20" y="94.5" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="8.5" font-weight="600">Mon</text>
-  <text x="20" y="127.5" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="8.5" font-weight="600">Wed</text>
-  <text x="20" y="160.5" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="8.5" font-weight="600">Fri</text>
+  <text x="20" y="94.5" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.2" font-weight="600">Mon</text>
+  <text x="20" y="127.5" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.2" font-weight="600">Wed</text>
+  <text x="20" y="160.5" fill="#8B949E" font-family="${FONT_MONO}" font-size="8.2" font-weight="600">Fri</text>
 
   <!-- Full-Year 7-Row x ${weeksCount}-Week Contribution Grid (Count Inside Every Square) -->
-  <g font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" text-anchor="middle">
+  <g font-family="${FONT_MONO}" font-weight="700" text-anchor="middle">
 ${squareLines}
   </g>
 
   <!-- Divider + Graph Header + Scale Legend -->
   <line x1="24" y1="196" x2="856" y2="196" stroke="#21262D" stroke-width="1.2" />
-  <text x="24" y="214" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.7">
+  <text x="24" y="214" fill="#8B949E" font-family="${FONT_MONO}" font-size="9.2" font-weight="700" letter-spacing="0.5">
     ${peakHeadline}
   </text>
 
-  <text x="688" y="214" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="600">Less</text>
+  <text x="688" y="214" fill="#8B949E" font-family="${FONT_SANS}" font-size="9.5" font-weight="600">Less</text>
   <rect x="716" y="205" width="12" height="11" rx="2.5" fill="#1C2128" stroke="#30363D" />
-  <rect x="732" y="205" width="12" height="11" rx="2.5" fill="#0E4429" stroke="#166534" />
-  <rect x="748" y="205" width="12" height="11" rx="2.5" fill="#1B6B3B" />
-  <rect x="764" y="205" width="12" height="11" rx="2.5" fill="#2EA043" />
-  <rect x="780" y="205" width="12" height="11" rx="2.5" fill="#56D364" />
-  <text x="798" y="214" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="600">More</text>
+  <rect x="732" y="205" width="12" height="11" rx="2.5" fill="#122D21" stroke="#1E4D38" />
+  <rect x="748" y="205" width="12" height="11" rx="2.5" fill="#1C4B35" stroke="#2D6A4F" />
+  <rect x="764" y="205" width="12" height="11" rx="2.5" fill="#2D6A4F" stroke="#40916C" />
+  <rect x="780" y="205" width="12" height="11" rx="2.5" fill="#40916C" stroke="#74C69D" />
+  <text x="798" y="214" fill="#8B949E" font-family="${FONT_SANS}" font-size="9.5" font-weight="600">More</text>
 
   <!-- Peak Callout Tag (Subtle Terracotta Accent) -->
-  <rect x="${peakTagX.toFixed(1)}" y="224.0" width="${peakTagW}" height="17" rx="5" fill="#2B1810" stroke="#E96E3A" />
-  <text x="${peakTagCenterX.toFixed(1)}" y="235.5" text-anchor="middle" fill="#FFD6C5" font-family="'SFMono-Regular', Consolas, monospace" font-size="9" font-weight="700">${peakWeek?.total ?? 0} peak</text>
+  <rect x="${peakTagX.toFixed(1)}" y="224.0" width="${peakTagW}" height="17" rx="5" fill="#261812" stroke="#C96A3B" />
+  <text x="${peakTagCenterX.toFixed(1)}" y="235.5" text-anchor="middle" fill="#F3C8B2" font-family="${FONT_MONO}" font-size="8.8" font-weight="700">${peakWeek?.total ?? 0} peak</text>
 
   <!-- Graph Gridlines -->
   <line x1="52" y1="248" x2="854" y2="248" stroke="#21262D" stroke-dasharray="3 4" />
   <line x1="52" y1="285" x2="854" y2="285" stroke="#21262D" stroke-dasharray="3 4" />
   <line x1="52" y1="322" x2="854" y2="322" stroke="#30363D" />
-  <text x="24" y="251" fill="#6E7681" font-family="'SFMono-Regular', Consolas, monospace" font-size="9">${maxWeekly}</text>
-  <text x="24" y="288" fill="#6E7681" font-family="'SFMono-Regular', Consolas, monospace" font-size="9">${midWeekly}</text>
-  <text x="24" y="325" fill="#6E7681" font-family="'SFMono-Regular', Consolas, monospace" font-size="9">0</text>
+  <text x="24" y="251" fill="#6E7681" font-family="${FONT_MONO}" font-size="8.8">${maxWeekly}</text>
+  <text x="24" y="288" fill="#6E7681" font-family="${FONT_MONO}" font-size="8.8">${midWeekly}</text>
+  <text x="24" y="325" fill="#6E7681" font-family="${FONT_MONO}" font-size="8.8">0</text>
 
-  <!-- Full-Year Emerald Area + Line Graph -->
+  <!-- Full-Year Muted Forest Area + Line Graph -->
   <path d="${areaPath}" fill="url(#activityAreaGrad)" />
-  <path d="${linePath}" stroke="#3AA65E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="${linePath}" stroke="#40916C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 ${circleLines}
 
   <!-- X-Axis Full-Year Month Labels -->
