@@ -1,68 +1,68 @@
-<svg width="880" height="252" viewBox="0 0 880 252" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Asnor Sumdad — Dark Orange Bento Dashboard Header">
+<svg width="880" height="252" viewBox="0 0 880 252" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Asnor Sumdad — Multi-Color Dark Bento Dashboard Header">
   <defs>
-    <linearGradient id="orangeHeroGradDark" x1="0" y1="0" x2="540" y2="244" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FB923C" />
-      <stop offset="55%" stop-color="#F97316" />
-      <stop offset="100%" stop-color="#EA580C" />
-    </linearGradient>
-    <linearGradient id="darkAmberSurface" x1="0" y1="0" x2="316" y2="114" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1C1917" />
-      <stop offset="100%" stop-color="#27170C" />
+    <linearGradient id="emeraldHeroGrad" x1="0" y1="0" x2="548" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3AA65E" />
+      <stop offset="60%" stop-color="#2B8A4E" />
+      <stop offset="100%" stop-color="#1E6F3D" />
     </linearGradient>
   </defs>
 
-  <!-- Main Orange Hero Bento Card (left — signature silencioorgs.dev centerpiece) -->
-  <rect x="4" y="4" width="548" height="244" rx="22" fill="url(#orangeHeroGradDark)" />
-  <rect x="4.5" y="4.5" width="547" height="243" rx="21.5" stroke="#FDBA74" stroke-opacity="0.35" />
+  <!-- Main Emerald Hero Bento Card (inspired by Larpr .daily-card #3aa65e) -->
+  <rect x="4" y="4" width="548" height="244" rx="22" fill="url(#emeraldHeroGrad)" />
+  <rect x="4.5" y="4.5" width="547" height="243" rx="21.5" stroke="#86EFAC" stroke-opacity="0.28" />
+
+  <!-- Subtle architectural corner highlight -->
+  <path d="M474 22L526 22L494 86L534 86L468 172L488 106L450 106L474 22Z" fill="#166534" fill-opacity="0.32" />
 
   <!-- Top kicker -->
-  <text x="32" y="40" fill="#431407" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.1">
+  <text x="32" y="40" fill="#DCFCE7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.1">
     AI-ASSISTED FULL-STACK DEVELOPER · LAGUNA, PHILIPPINES
   </text>
 
   <!-- Corner arrow glyph -->
-  <circle cx="516" cy="36" r="15" fill="#0D1117" fill-opacity="0.16" stroke="#0D1117" stroke-opacity="0.3" />
-  <path d="M512 40L520 32M520 32H513.5M520 32V38.5" stroke="#0D1117" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="516" cy="36" r="15" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.32" />
+  <path d="M512 40L520 32M520 32H513.5M520 32V38.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 
   <!-- Bold Name -->
-  <text x="32" y="92" fill="#0D1117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.2">
+  <text x="32" y="92" fill="#FFFFFF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.2">
     Asnor Sumdad
   </text>
 
   <!-- Role & University -->
-  <text x="32" y="122" fill="#1C1917" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="600">
+  <text x="32" y="122" fill="#ECFDF5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="600">
     Full-Stack Developer &amp; B.S. Computer Engineering · LSPU
   </text>
 
-  <!-- High-contrast dark status bar -->
-  <rect x="32" y="142" width="484" height="36" rx="10" fill="#0D1117" />
-  <text x="48" y="164" fill="#FDBA74" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.5" font-weight="600">
+  <!-- Translucent status pill -->
+  <rect x="32" y="142" width="484" height="36" rx="10" fill="#0D1117" fill-opacity="0.35" stroke="#FFFFFF" stroke-opacity="0.16" />
+  <circle cx="48" cy="160" r="3.5" fill="#86EFAC" />
+  <text x="60" y="164" fill="#FFFFFF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.5" font-weight="600">
     Open to Software Development / Engineering Internship &amp; OJT Roles
   </text>
 
-  <!-- Quick Links Footer Strip inside Hero Card -->
-  <rect x="32" y="194" width="132" height="32" rx="9" fill="#0D1117" />
-  <text x="98" y="214" text-anchor="middle" fill="#FFF7ED" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="700">
+  <!-- Quick Links Footer Strip inside Hero Card (Larpr .daily-next pill CTA) -->
+  <rect x="32" y="194" width="136" height="32" rx="16" fill="#FFFFFF" />
+  <text x="100" y="214" text-anchor="middle" fill="#166534" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="800">
     silencioorgs.dev
   </text>
 
-  <rect x="174" y="194" width="112" height="32" rx="9" fill="#0D1117" fill-opacity="0.16" />
-  <text x="230" y="214" text-anchor="middle" fill="#0D1117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="700">
+  <rect x="178" y="194" width="112" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.18" />
+  <text x="234" y="214" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="700">
     LinkedIn ↗
   </text>
 
-  <rect x="296" y="194" width="176" height="32" rx="9" fill="#0D1117" fill-opacity="0.16" />
-  <text x="384" y="214" text-anchor="middle" fill="#0D1117" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="600">
+  <rect x="300" y="194" width="176" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.18" />
+  <text x="388" y="214" text-anchor="middle" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="600">
     asnor023@gmail.com
   </text>
 
-  <!-- Right Column Top Card: Currently Building (AS-05 Exeku — GitHub Dark Surface) -->
+  <!-- Right Column Top Card: Currently Building (AS-05 Exeku — Restrained Terracotta Accent) -->
   <rect x="564" y="4" width="312" height="122" rx="22" fill="#161B22" stroke="#30363D" stroke-width="1.5" />
-  <text x="586" y="33" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.8" font-weight="700" letter-spacing="0.6">
+  <text x="586" y="33" fill="#E96E3A" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.8" font-weight="700" letter-spacing="0.6">
     AS-05 · CURRENTLY BUILDING
   </text>
-  <rect x="812" y="18" width="44" height="20" rx="6" fill="#431407" stroke="#9A3412" />
-  <text x="834" y="32" text-anchor="middle" fill="#FDBA74" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10" font-weight="700">
+  <rect x="810" y="18" width="46" height="20" rx="10" fill="#143322" stroke="#3AA65E" stroke-opacity="0.65" />
+  <text x="833" y="32" text-anchor="middle" fill="#86EFAC" font-family="'Segoe UI', -apple-system, sans-serif" font-size="9.8" font-weight="700">
     LIVE
   </text>
   <text x="586" y="64" fill="#F0F6FC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">
@@ -71,33 +71,33 @@
   <text x="586" y="85" fill="#8B949E" font-family="'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="500">
     Web app + isolated multi-language judge
   </text>
-  <text x="586" y="108" fill="#FDBA74" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.8" font-weight="500">
+  <text x="586" y="108" fill="#C9D1D9" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.8" font-weight="500">
     Python 3 · Java · C++ · C · Next.js · Supabase
   </text>
 
-  <!-- Right Column Bottom Card: Dashboard Metrics (4 Dark Bento Cells) -->
-  <rect x="564" y="138" width="312" height="110" rx="22" fill="url(#darkAmberSurface)" stroke="#7C2D12" stroke-width="1.5" />
-  <text x="586" y="164" fill="#FDBA74" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.8">
+  <!-- Right Column Bottom Card: Dashboard Metrics (Clean Neutral Card + Multi-Color Bento Accents) -->
+  <rect x="564" y="138" width="312" height="110" rx="22" fill="#161B22" stroke="#30363D" stroke-width="1.5" />
+  <text x="586" y="164" fill="#8B949E" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.8">
     ENGINEERING SNAPSHOT · GMT+8
   </text>
 
-  <!-- Metric 1 -->
+  <!-- Metric 1 (Terracotta Orange) -->
   <rect x="584" y="176" width="64" height="58" rx="12" fill="#0D1117" stroke="#30363D" />
-  <text x="616" y="203" text-anchor="middle" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="800">3y</text>
+  <text x="616" y="203" text-anchor="middle" fill="#E96E3A" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="800">3y</text>
   <text x="616" y="222" text-anchor="middle" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="600">Exp</text>
 
-  <!-- Metric 2 -->
+  <!-- Metric 2 (Sky Blue) -->
   <rect x="655" y="176" width="64" height="58" rx="12" fill="#0D1117" stroke="#30363D" />
-  <text x="687" y="203" text-anchor="middle" fill="#F0F6FC" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="800">09</text>
+  <text x="687" y="203" text-anchor="middle" fill="#3F96F3" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="800">09</text>
   <text x="687" y="222" text-anchor="middle" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="600">Builds</text>
 
-  <!-- Metric 3 -->
+  <!-- Metric 3 (Purple) -->
   <rect x="726" y="176" width="64" height="58" rx="12" fill="#0D1117" stroke="#30363D" />
-  <text x="758" y="203" text-anchor="middle" fill="#F0F6FC" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="800">35</text>
+  <text x="758" y="203" text-anchor="middle" fill="#A78BFA" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="800">35</text>
   <text x="758" y="222" text-anchor="middle" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="600">Tools</text>
 
-  <!-- Metric 4 -->
+  <!-- Metric 4 (Emerald Green) -->
   <rect x="797" y="176" width="64" height="58" rx="12" fill="#0D1117" stroke="#30363D" />
-  <text x="829" y="203" text-anchor="middle" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="800">06</text>
+  <text x="829" y="203" text-anchor="middle" fill="#56D364" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="800">06</text>
   <text x="829" y="222" text-anchor="middle" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="600">Certs</text>
 </svg>

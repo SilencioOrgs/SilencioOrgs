@@ -75,7 +75,7 @@ export function App() {
                 onClick={() => setView('preview')}
                 className={`rounded-lg px-3 py-1.5 transition-colors cursor-pointer ${
                   view === 'preview'
-                    ? 'bg-orange-500 text-[#0D1117]'
+                    ? 'bg-[#3AA65E] text-[#0D1117]'
                     : 'text-[#8B949E] hover:text-[#F0F6FC]'
                 }`}
               >
@@ -88,7 +88,7 @@ export function App() {
                 onClick={() => setView('raw')}
                 className={`rounded-lg px-3 py-1.5 transition-colors cursor-pointer ${
                   view === 'raw'
-                    ? 'bg-orange-500 text-[#0D1117]'
+                    ? 'bg-[#3AA65E] text-[#0D1117]'
                     : 'text-[#8B949E] hover:text-[#F0F6FC]'
                 }`}
               >
@@ -101,7 +101,7 @@ export function App() {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2 text-xs font-bold text-[#0D1117] transition-colors hover:bg-orange-400 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#3AA65E] px-3.5 py-2 text-xs font-bold text-[#0D1117] transition-colors hover:bg-[#56D364] cursor-pointer"
             >
               {copied ? (
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -113,7 +113,7 @@ export function App() {
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#30363D] bg-[#161B22] px-3.5 py-2 text-xs font-semibold text-orange-300 transition-colors hover:border-orange-500 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#30363D] bg-[#161B22] px-3.5 py-2 text-xs font-semibold text-[#C9D1D9] transition-colors hover:border-[#3AA65E] hover:text-white cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Download</span>

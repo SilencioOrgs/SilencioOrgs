@@ -1,15 +1,15 @@
 <div align="center">
 
-<!-- Top Bento Dashboard Header (Orange Theme — Inspired by silencioorgs.dev) -->
+<!-- Top Bento Dashboard Header (Multi-Color Dark Theme — Inspired by silencioorgs.dev & Exeku) -->
 <a href="https://silencioorgs.dev">
-  <img src="./assets/bento/dashboard-hero.svg" alt="Asnor Sumdad — Orange Bento Dashboard" width="100%" />
+  <img src="./assets/bento/dashboard-hero.svg" alt="Asnor Sumdad — Bento Dashboard" width="100%" />
 </a>
 
 <br />
 
-<!-- GitHub Activity Bar — Orange Bento Matrix with Exact Activity Count per Box -->
+<!-- Full-Year GitHub Activity Calendar (Count per Square) + Weekly Trend Graph -->
 <a href="https://github.com/SilencioOrgs">
-  <img src="./assets/bento/github-activity-bar.svg" alt="GitHub Activity Bar — Orange Bento Matrix with Activity Count per Box" width="100%" />
+  <img src="./assets/bento/github-activity-bar.svg" alt="Full-Year GitHub Activity Calendar with Count per Square and Trend Graph" width="100%" />
 </a>
 
 <br />
@@ -30,10 +30,10 @@
 
 <!-- Direct Navigation Bar -->
 <p align="center">
-  <a href="https://silencioorgs.dev"><img src="https://img.shields.io/badge/Portfolio-silencioorgs.dev-F97316?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://github.com/SilencioOrgs/exeku"><img src="https://img.shields.io/badge/Exeku-Sandbox_Judge-18181B?style=for-the-badge&logo=github&logoColor=F97316" alt="Exeku" /></a>
-  <a href="https://www.linkedin.com/in/sumdad-asnor-a-924566327"><img src="https://img.shields.io/badge/LinkedIn-Connect-EA580C?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:asnor023@gmail.com"><img src="https://img.shields.io/badge/Email-asnor023%40gmail.com-18181B?style=for-the-badge&logo=gmail&logoColor=FB923C" alt="Email" /></a>
+  <a href="https://silencioorgs.dev"><img src="https://img.shields.io/badge/Portfolio-silencioorgs.dev-3AA65E?style=for-the-badge&labelColor=161B22&logo=vercel&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://github.com/SilencioOrgs/exeku"><img src="https://img.shields.io/badge/Exeku-Sandbox_Judge-E96E3A?style=for-the-badge&labelColor=161B22&logo=github&logoColor=white" alt="Exeku" /></a>
+  <a href="https://www.linkedin.com/in/sumdad-asnor-a-924566327"><img src="https://img.shields.io/badge/LinkedIn-Connect-3F96F3?style=for-the-badge&labelColor=161B22&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="mailto:asnor023@gmail.com"><img src="https://img.shields.io/badge/Email-asnor023%40gmail.com-8B5CF6?style=for-the-badge&labelColor=161B22&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
 </div>

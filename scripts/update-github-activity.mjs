@@ -41,10 +41,10 @@ query($login: String!) {
 
 const SVG_SQUARE_PALETTE = {
   0: { fill: '#1C2128', stroke: '#30363D', text: '#525A65' },
-  1: { fill: '#431407', stroke: '#7C2D12', text: '#FDBA74' },
-  2: { fill: '#9A3412', stroke: '#C2410C', text: '#FFEDD5' },
-  3: { fill: '#EA580C', stroke: '#F97316', text: '#FFFFFF' },
-  4: { fill: '#FB923C', stroke: '#FDBA74', text: '#0D1117' },
+  1: { fill: '#0E4429', stroke: '#166534', text: '#86EFAC' },
+  2: { fill: '#1B6B3B', stroke: '#238636', text: '#DCFCE7' },
+  3: { fill: '#2EA043', stroke: '#3AA65E', text: '#FFFFFF' },
+  4: { fill: '#56D364', stroke: '#86EFAC', text: '#0D1117' },
 };
 
 export function isValidGitHubUsername(username) {
@@ -334,9 +334,9 @@ export function renderFullYearActivitySvg(data) {
   const circleLines = graphCoords
     .map((c) => {
       if (peakCoord && c.point.weekIndex === peakCoord.point.weekIndex) {
-        return `  <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="#FB923C" stroke="#0D1117" stroke-width="2" />`;
+        return `  <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="#E96E3A" stroke="#0D1117" stroke-width="2" />`;
       }
-      return `  <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="1.9" fill="#F97316" />`;
+      return `  <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="1.9" fill="#3AA65E" />`;
     })
     .join('\n');
 
@@ -368,8 +368,8 @@ export function renderFullYearActivitySvg(data) {
   return `<svg width="880" height="364" viewBox="0 0 880 364" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full-Year GitHub Activity Calendar with Count per Square and Trend Graph">
   <defs>
     <linearGradient id="activityAreaGrad" x1="0" y1="242" x2="0" y2="326" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F97316" stop-opacity="0.38" />
-      <stop offset="100%" stop-color="#F97316" stop-opacity="0.02" />
+      <stop offset="0%" stop-color="#3AA65E" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#3AA65E" stop-opacity="0.02" />
     </linearGradient>
   </defs>
 
@@ -380,11 +380,11 @@ export function renderFullYearActivitySvg(data) {
   <text x="24" y="34" fill="#F0F6FC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.4">
     GitHub Activity
   </text>
-  <text x="166" y="34" fill="#FB923C" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700">
+  <text x="166" y="34" fill="#56D364" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="700">
     ${annualText}
   </text>
   <rect x="744" y="16" width="112" height="26" rx="8" fill="#0D1117" stroke="#30363D" />
-  <text x="800" y="33" text-anchor="middle" fill="#FDBA74" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.8" font-weight="700">
+  <text x="800" y="33" text-anchor="middle" fill="#60A5FA" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.8" font-weight="700">
     ${safeHandle}
   </text>
 
@@ -407,15 +407,15 @@ ${squareLines}
 
   <text x="688" y="214" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="600">Less</text>
   <rect x="716" y="205" width="12" height="11" rx="2.5" fill="#1C2128" stroke="#30363D" />
-  <rect x="732" y="205" width="12" height="11" rx="2.5" fill="#431407" stroke="#7C2D12" />
-  <rect x="748" y="205" width="12" height="11" rx="2.5" fill="#9A3412" />
-  <rect x="764" y="205" width="12" height="11" rx="2.5" fill="#EA580C" />
-  <rect x="780" y="205" width="12" height="11" rx="2.5" fill="#FB923C" />
+  <rect x="732" y="205" width="12" height="11" rx="2.5" fill="#0E4429" stroke="#166534" />
+  <rect x="748" y="205" width="12" height="11" rx="2.5" fill="#1B6B3B" />
+  <rect x="764" y="205" width="12" height="11" rx="2.5" fill="#2EA043" />
+  <rect x="780" y="205" width="12" height="11" rx="2.5" fill="#56D364" />
   <text x="798" y="214" fill="#8B949E" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="600">More</text>
 
-  <!-- Peak Callout Tag -->
-  <rect x="${peakTagX.toFixed(1)}" y="224.0" width="${peakTagW}" height="17" rx="5" fill="#431407" stroke="#F97316" />
-  <text x="${peakTagCenterX.toFixed(1)}" y="235.5" text-anchor="middle" fill="#FFEDD5" font-family="'SFMono-Regular', Consolas, monospace" font-size="9" font-weight="700">${peakWeek?.total ?? 0} peak</text>
+  <!-- Peak Callout Tag (Subtle Terracotta Accent) -->
+  <rect x="${peakTagX.toFixed(1)}" y="224.0" width="${peakTagW}" height="17" rx="5" fill="#2B1810" stroke="#E96E3A" />
+  <text x="${peakTagCenterX.toFixed(1)}" y="235.5" text-anchor="middle" fill="#FFD6C5" font-family="'SFMono-Regular', Consolas, monospace" font-size="9" font-weight="700">${peakWeek?.total ?? 0} peak</text>
 
   <!-- Graph Gridlines -->
   <line x1="52" y1="248" x2="854" y2="248" stroke="#21262D" stroke-dasharray="3 4" />
@@ -425,9 +425,9 @@ ${squareLines}
   <text x="24" y="288" fill="#6E7681" font-family="'SFMono-Regular', Consolas, monospace" font-size="9">${midWeekly}</text>
   <text x="24" y="325" fill="#6E7681" font-family="'SFMono-Regular', Consolas, monospace" font-size="9">0</text>
 
-  <!-- Full-Year Orange Area + Line Graph -->
+  <!-- Full-Year Emerald Area + Line Graph -->
   <path d="${areaPath}" fill="url(#activityAreaGrad)" />
-  <path d="${linePath}" stroke="#F97316" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="${linePath}" stroke="#3AA65E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 ${circleLines}
 
   <!-- X-Axis Full-Year Month Labels -->
