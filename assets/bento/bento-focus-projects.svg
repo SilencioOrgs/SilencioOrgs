@@ -54,18 +54,18 @@
     Next.js · React 19 · TypeScript · Tailwind · Supabase · Clerk · Three.js
   </text>
 
-  <!-- Project 2: ToonForge -->
+  <!-- Selected Work Deck (silencioorgs.dev catalog) -->
   <rect x="480" y="152" width="376" height="92" rx="14" fill="#FFF7ED" stroke="#FDBA74" />
   <text x="498" y="175" fill="#C2410C" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.2" font-weight="700">
-    SilencioOrgs/toonforge · OPEN-SOURCE DESKTOP STUDIO
+    PORTFOLIO DECK · 9 SHIPPED BUILDS AT SILENCIOORGS.DEV
   </text>
-  <text x="498" y="198" fill="#18181B" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800">
-    ToonForge
+  <text x="498" y="198" fill="#18181B" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">
+    Selected Work Catalog
   </text>
   <text x="498" y="216" fill="#52525B" font-family="'Segoe UI', sans-serif" font-size="10.8">
-    Vertical 2D-in-3D cartoon studio with story workflow, Kanban &amp; AI CLI.
+    Ate Ai's Kitchen · ChadGPT Tone Profiler · Rydar Telemetry
   </text>
-  <text x="498" y="233" fill="#EA580C" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.8" font-weight="600">
-    Tauri v2 · Rust · React 19 · TypeScript · Node.js
+  <text x="498" y="233" fill="#EA580C" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.6" font-weight="600">
+    AI Facebook Content Automation · Full-Stack &amp; Mobile Apps
   </text>
 </svg>

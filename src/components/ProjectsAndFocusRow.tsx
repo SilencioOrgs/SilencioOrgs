@@ -1,11 +1,12 @@
 import { ArrowUpRight } from 'lucide-react';
-import { useState } from 'react';
 import {
   CORE_FOCUS,
   FEATURED_PROJECTS,
+  SELECTED_WORKS,
   formatStackLine,
   type ProjectItem,
 } from '../utils/profileData';
+import { ExekuPreview } from './ExekuPreview';
 
 interface ProjectsAndFocusRowProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -14,7 +15,7 @@ interface ProjectsAndFocusRowProps {
 export function ProjectsAndFocusRow({
   onSelectProject,
 }: ProjectsAndFocusRowProps) {
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const flagship = FEATURED_PROJECTS[0];
 
   return (
     <section
@@ -22,86 +23,102 @@ export function ProjectsAndFocusRow({
       aria-label="Selected projects and core focus"
       className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-stretch"
     >
-      {/* Left 7 Cols: Featured Builds Bento Card */}
-      <div className="lg:col-span-7 rounded-3xl border border-stone-200 bg-white p-6 md:p-7 flex flex-col justify-between">
+      {/* Left 7 Cols: Featured Build (Exeku) + Selected Work Deck from silencioorgs.dev */}
+      <div className="lg:col-span-7 rounded-3xl border border-stone-200 bg-white p-6 md:p-7 flex flex-col justify-between gap-5">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="font-mono text-xs font-semibold text-orange-600">
-              Selected Work · Featured Repositories
+              Selected Work · Flagship &amp; Portfolio Deck
             </p>
             <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-zinc-900">
-              Featured Builds
+              Featured Build &amp; Catalog
             </h2>
           </div>
-          <span className="font-mono text-xs text-zinc-500 tabular-nums">
-            02 pinned
-          </span>
+          <a
+            href="https://silencioorgs.dev/#projects"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-zinc-600 hover:text-orange-600 whitespace-nowrap"
+          >
+            <span>All 9 builds</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {FEATURED_PROJECTS.map((project) => (
-            <article
-              key={project.id}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-[#FAF9F7] p-4 transition-colors duration-150 hover:border-orange-300"
-            >
-              <div>
-                <div className="overflow-hidden rounded-xl border border-stone-200/80 bg-stone-100 aspect-[4/3]">
-                  {!failedImages[project.id] ? (
-                    <img
-                      src={project.imageUrl}
-                      alt={project.imageAlt}
-                      referrerPolicy="no-referrer"
-                      onError={() =>
-                        setFailedImages((prev) => ({
-                          ...prev,
-                          [project.id]: true,
-                        }))
-                      }
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-orange-50 p-4">
-                      <span className="font-display text-lg font-bold text-orange-900">
-                        {project.name}
-                      </span>
-                    </div>
-                  )}
-                </div>
+        {/* Flagship Featured Card: Exeku (pure UI preview, no AI image) */}
+        <article className="rounded-2xl border border-stone-200 bg-[#FAF9F7] p-5 transition-colors duration-150 hover:border-orange-300">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-6">
+              <ExekuPreview compact />
+            </div>
 
-                <p className="mt-3.5 text-xs font-medium text-zinc-500">
-                  {project.category}
+            <div className="md:col-span-6 flex flex-col justify-between">
+              <div>
+                <p className="font-mono text-[11px] font-semibold text-orange-600">
+                  {flagship.code} · {flagship.category}
                 </p>
-                <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-zinc-900">
-                  {project.name}
+                <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-zinc-900">
+                  {flagship.name}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-zinc-600">
-                  {project.description}
+                  {flagship.description}
                 </p>
                 <p className="mt-3 font-mono text-[11px] leading-relaxed text-orange-700">
-                  {formatStackLine(project.stack)}
+                  {formatStackLine(flagship.stack)}
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center gap-2 border-t border-stone-200/80 pt-3.5">
+              <div className="mt-4 flex items-center gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => onSelectProject(project)}
+                  onClick={() => onSelectProject(flagship)}
                   className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-3 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-orange-600 whitespace-nowrap cursor-pointer"
                 >
-                  <span>Inspect {project.name}</span>
+                  <span>Inspect {flagship.name}</span>
                 </button>
                 <a
-                  href={project.repoUrl}
+                  href={flagship.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open ${project.name} on GitHub`}
+                  aria-label={`Open ${flagship.name} on GitHub`}
                   className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 transition-colors duration-150 hover:border-orange-300 hover:text-orange-700 whitespace-nowrap shrink-0"
                 >
                   <span>GitHub</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
-            </article>
+            </div>
+          </div>
+        </article>
+
+        {/* Clean 2x2 Typographic Selected Work Deck (silencioorgs.dev builds, zero ToonForge, zero AI images) */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {SELECTED_WORKS.map((work) => (
+            <a
+              key={work.id}
+              href={work.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-4 transition-colors duration-150 hover:border-orange-300 hover:bg-[#FFFBF7]"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="text-[11px] font-medium text-zinc-500">
+                    {work.category}
+                  </p>
+                  <h3 className="mt-0.5 font-display text-sm font-bold text-zinc-900 group-hover:text-orange-700">
+                    {work.name}
+                  </h3>
+                </div>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-colors group-hover:text-orange-600"
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-600">
+                {work.summary}
+              </p>
+            </a>
           ))}
         </div>
       </div>

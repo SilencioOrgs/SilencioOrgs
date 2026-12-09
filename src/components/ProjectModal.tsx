@@ -1,6 +1,7 @@
 import { ArrowUpRight, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { formatStackLine, type ProjectItem } from '../utils/profileData';
+import { ExekuPreview } from './ExekuPreview';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -55,13 +56,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </button>
         </div>
 
-        <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 aspect-[16/10]">
-          <img
-            src={project.imageUrl}
-            alt={project.imageAlt}
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
-          />
+        <div className="mt-5">
+          <ExekuPreview />
         </div>
 
         <p className="mt-5 text-sm leading-relaxed text-zinc-700">

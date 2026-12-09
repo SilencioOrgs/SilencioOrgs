@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check, Copy, Github, Globe, Linkedin, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { FEATURED_PROJECTS, PROFILE, type ProjectItem } from '../utils/profileData';
+import { ExekuPreview } from './ExekuPreview';
 
 interface TopBentoRowProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -12,7 +13,6 @@ export function TopBentoRow({
   onOpenReadmePreview,
 }: TopBentoRowProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [imgError, setImgError] = useState(false);
   const featuredBuild = FEATURED_PROJECTS[0];
 
   const handleCopyEmail = async () => {
@@ -104,7 +104,7 @@ export function TopBentoRow({
         </div>
       </article>
 
-      {/* Currently Building Bento Card (AS-05 Exeku — matching silencioorgs.dev) */}
+      {/* Currently Building Bento Card (AS-05 Exeku — crisp UI preview, zero AI image) */}
       <article className="lg:col-span-4 flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6">
         <div>
           <div className="flex items-center justify-between gap-2 text-xs">
@@ -114,22 +114,8 @@ export function TopBentoRow({
             <span className="font-mono font-semibold text-zinc-500">Live</span>
           </div>
 
-          <div className="mt-4 overflow-hidden rounded-2xl border border-stone-200/80 bg-stone-100 aspect-[16/10]">
-            {!imgError ? (
-              <img
-                src={featuredBuild.imageUrl}
-                alt={featuredBuild.imageAlt}
-                referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-orange-50 to-stone-100 p-4 text-center">
-                <span className="font-display text-lg font-bold text-zinc-800">
-                  {featuredBuild.name}
-                </span>
-              </div>
-            )}
+          <div className="mt-4">
+            <ExekuPreview compact />
           </div>
         </div>
 

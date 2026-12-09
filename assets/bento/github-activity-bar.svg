@@ -139,7 +139,7 @@
 
   <!-- Legend Footer -->
   <text x="30" y="276" fill="#71717A" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="500">
-    Peak month: Oct (212) · Active streak driven by Exeku &amp; ToonForge development
+    Peak month: Oct (212) · Active streak driven by Exeku &amp; full-stack development
   </text>
 
   <text x="652" y="276" fill="#71717A" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600">Less</text>

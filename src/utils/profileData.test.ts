@@ -65,13 +65,31 @@ test('formats project stack with typographic separators', () => {
   );
 });
 
-test('verifies revamped README.md uses 4 bento SVG cards and omits the old About section', () => {
+test('verifies Exeku is featured without ToonForge and README omits About and ToonForge', () => {
+  assert.equal(FEATURED_PROJECTS.length, 1);
+  assert.equal(FEATURED_PROJECTS[0].id, 'exeku');
+  assert.equal(
+    FEATURED_PROJECTS.some((p) => p.id.toLowerCase().includes('toonforge')),
+    false
+  );
+
   const readmeRaw = readFileSync(
     new URL('../../README.md', import.meta.url),
+    'utf-8'
+  );
+  const focusSvg = readFileSync(
+    new URL('../../assets/bento/bento-focus-projects.svg', import.meta.url),
+    'utf-8'
+  );
+  const activitySvg = readFileSync(
+    new URL('../../assets/bento/github-activity-bar.svg', import.meta.url),
     'utf-8'
   );
   const summary = parseReadmeSummary(readmeRaw);
   assert.equal(summary.svgCardCount, 4);
   assert.equal(summary.hasAboutSection, false);
-  assert.ok(summary.linkCount >= 5);
+  assert.ok(summary.linkCount >= 4);
+  assert.equal(/toonforge/i.test(readmeRaw), false);
+  assert.equal(/toonforge/i.test(focusSvg), false);
+  assert.equal(/toonforge/i.test(activitySvg), false);
 });

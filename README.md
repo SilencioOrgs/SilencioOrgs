@@ -32,7 +32,6 @@
 <p align="center">
   <a href="https://silencioorgs.dev"><img src="https://img.shields.io/badge/Portfolio-silencioorgs.dev-F97316?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
   <a href="https://github.com/SilencioOrgs/exeku"><img src="https://img.shields.io/badge/Exeku-Sandbox_Judge-18181B?style=for-the-badge&logo=github&logoColor=F97316" alt="Exeku" /></a>
-  <a href="https://github.com/SilencioOrgs/toonforge"><img src="https://img.shields.io/badge/ToonForge-2D--in--3D_Studio-18181B?style=for-the-badge&logo=rust&logoColor=F97316" alt="ToonForge" /></a>
   <a href="https://www.linkedin.com/in/sumdad-asnor-a-924566327"><img src="https://img.shields.io/badge/LinkedIn-Connect-EA580C?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:asnor023@gmail.com"><img src="https://img.shields.io/badge/Email-asnor023%40gmail.com-18181B?style=for-the-badge&logo=gmail&logoColor=FB923C" alt="Email" /></a>
 </p>

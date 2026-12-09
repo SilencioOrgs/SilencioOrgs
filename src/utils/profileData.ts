@@ -33,8 +33,14 @@ export interface ProjectItem {
   repoLabel: string;
   stack: string[];
   capabilities: string[];
-  imageUrl: string;
-  imageAlt: string;
+}
+
+export interface SelectedWorkItem {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  url: string;
 }
 
 export interface MonthlyActivityItem {
@@ -123,8 +129,8 @@ export const MONTHLY_ACTIVITY: MonthlyActivityItem[] = [
   { id: 'feb', month: 'FEB', count: 134, commits: 109, pullRequests: 16, focus: 'PostgreSQL & Schema Design' },
   { id: 'mar', month: 'MAR', count: 152, commits: 121, pullRequests: 19, focus: 'Flutter & Mobile UI' },
   { id: 'apr', month: 'APR', count: 126, commits: 102, pullRequests: 15, focus: 'n8n & Gemini Automations' },
-  { id: 'may', month: 'MAY', count: 164, commits: 133, pullRequests: 20, focus: 'ToonForge Story Workflow' },
-  { id: 'jun', month: 'JUN', count: 148, commits: 119, pullRequests: 18, focus: 'Tauri v2 & Rust Bridge' },
+  { id: 'may', month: 'MAY', count: 164, commits: 133, pullRequests: 20, focus: 'Ordering & Telemetry Apps' },
+  { id: 'jun', month: 'JUN', count: 148, commits: 119, pullRequests: 18, focus: 'AI Tone Profiler & Pipelines' },
   { id: 'jul', month: 'JUL', count: 139, commits: 112, pullRequests: 16, focus: 'Portfolio Bento Architecture' },
   { id: 'aug', month: 'AUG', count: 176, commits: 144, pullRequests: 21, focus: 'Exeku Code Editor Core' },
   { id: 'sep', month: 'SEP', count: 184, commits: 151, pullRequests: 22, focus: 'Sandboxed Judge Pipeline' },
@@ -138,13 +144,13 @@ export const DAILY_ACTIVITY: DailyActivityItem[] = [
   { id: 'd2', label: 'Day 02', count: 9, note: 'Exeku sandbox timeout checks' },
   { id: 'd3', label: 'Day 03', count: 14, note: 'Contest leaderboard & test cases' },
   { id: 'd4', label: 'Day 04', count: 0, note: 'Rest & architecture review' },
-  { id: 'd5', label: 'Day 05', count: 11, note: 'ToonForge Kanban card drag sync' },
+  { id: 'd5', label: 'Day 05', count: 11, note: 'Rydar mobile telemetry state sync' },
   { id: 'd6', label: 'Day 06', count: 21, note: 'Python 3 & C++ judge runner release' },
   { id: 'd7', label: 'Day 07', count: 16, note: 'Automated Playwright E2E checks' },
   { id: 'd8', label: 'Day 08', count: 6, note: 'Supabase RLS policy audit' },
   { id: 'd9', label: 'Day 09', count: 3, note: 'Documentation & schema notes' },
   { id: 'd10', label: 'Day 10', count: 12, note: 'Clerk session & role guards' },
-  { id: 'd11', label: 'Day 11', count: 19, note: 'ToonForge AI CLI bridge hooks' },
+  { id: 'd11', label: 'Day 11', count: 19, note: 'n8n & Gemini content pipeline hooks' },
   { id: 'd12', label: 'Day 12', count: 15, note: 'Responsive mobile viewport tuning' },
   { id: 'd13', label: 'Day 13', count: 8, note: 'Docker container memory limits' },
   { id: 'd14', label: 'Day 14', count: 0, note: 'Rest day' },
@@ -278,29 +284,37 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Isolated multi-language sandbox execution supporting Python 3, Java, C++, and C',
       'Deterministic auto-judging verdicts for reliable submission grading',
     ],
-    imageUrl: '/src/assets/images/project_exeku_visual_1796806515061.jpg',
-    imageAlt:
-      'Architectural blocks representing Exeku modular multi-language code execution sandbox',
+  },
+];
+
+export const SELECTED_WORKS: SelectedWorkItem[] = [
+  {
+    id: 'ate-ai-kitchen',
+    name: "Ate Ai's Kitchen",
+    category: 'Ordering System · Full-Stack Web',
+    summary: 'Digital ordering workflow and storefront for local food operations.',
+    url: 'https://silencioorgs.dev/#projects',
   },
   {
-    id: 'toonforge',
-    code: 'AS-04',
-    name: 'ToonForge',
-    category: '2D-in-3D Cartoon Studio · Open-Source Desktop',
-    tagline: 'Desktop studio + AI CLI bridge',
-    description:
-      'Open-source desktop studio for scripting, voicing, and managing vertical 2D-in-3D cartoon shorts with a guided story workflow, Kanban board, and AI CLI bridge.',
-    repoUrl: 'https://github.com/SilencioOrgs/toonforge',
-    repoLabel: 'SilencioOrgs/toonforge',
-    stack: ['Tauri v2', 'Rust', 'React 19', 'TypeScript', 'Node.js'],
-    capabilities: [
-      'Guided story workflow for scripting and voicing vertical 2D-in-3D cartoon shorts',
-      'Integrated Kanban board for tracking episode and scene production stages',
-      'Native desktop performance built on Tauri v2 and Rust with an AI CLI bridge',
-    ],
-    imageUrl: '/src/assets/images/project_toonforge_visual_1796806516093.jpg',
-    imageAlt:
-      'Layered paper storyboard diorama representing ToonForge 2D-in-3D cartoon studio',
+    id: 'chadgpt-tone',
+    name: 'ChadGPT - Tone Profiler',
+    category: 'AI Analysis · NLP Web App',
+    summary: 'Sentiment and communication tone profiling engine for real-time text.',
+    url: 'https://silencioorgs.dev/#projects',
+  },
+  {
+    id: 'fb-automation',
+    name: 'AI Facebook Content Automation',
+    category: 'Workflow Pipeline · n8n & AI',
+    summary: 'Automated content drafting, scheduling, and publishing workflow.',
+    url: 'https://silencioorgs.dev/#projects',
+  },
+  {
+    id: 'rydar-telemetry',
+    name: 'Rydar Mobile Telemetry',
+    category: 'Cross-Platform Mobile · Telemetry',
+    summary: 'Mobile companion telemetry dashboard built for live ride tracking.',
+    url: 'https://silencioorgs.dev/#projects',
   },
 ];
 
