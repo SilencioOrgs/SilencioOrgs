@@ -415,6 +415,7 @@
     <rect x="841.6" y="116.8" width="12.4" height="12.4" rx="3" fill="#122D21" stroke="#1E4D38" stroke-width="0.75" />
     <rect x="841.6" y="132.4" width="12.4" height="12.4" rx="3" fill="#122D21" stroke="#1E4D38" stroke-width="0.75" />
     <rect x="841.6" y="148.0" width="12.4" height="12.4" rx="3" fill="#122D21" stroke="#1E4D38" stroke-width="0.75" />
+    <rect x="841.6" y="163.6" width="12.4" height="12.4" rx="3" fill="#1C2128" stroke="#30363D" stroke-width="0.75" />
   </g>
 
   <!-- Divider + Graph Header + Scale Legend -->
