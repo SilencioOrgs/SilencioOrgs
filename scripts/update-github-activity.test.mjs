@@ -18,7 +18,7 @@ test('validates GitHub usernames strictly and escapes XML safely', () => {
   assert.equal(escapeXml(`"A" & <B>`), '&quot;A&quot; &amp; &lt;B&gt;');
 });
 
-test('normalizes a full 53-week GitHub year and renders compact numbered SVG', () => {
+test('normalizes a full 53-week GitHub year and renders monochrome pixel SVG without commit counts in cells', () => {
   const baseline = buildBaselineFullYearCalendar('SilencioOrgs');
   assert.equal(baseline.weeksCount, 53);
   assert.equal(baseline.cells.length, 53 * 7);
@@ -26,12 +26,11 @@ test('normalizes a full 53-week GitHub year and renders compact numbered SVG', (
 
   const svg = renderFullYearActivitySvg(baseline);
   assert.ok(svg.startsWith('<svg width="880" height="364"'));
-  assert.ok(svg.includes('#161B22'));
+  assert.ok(svg.includes('#0A0A0A'));
   assert.ok(svg.includes('@SilencioOrgs'));
-  assert.ok(svg.includes('Full-Year 7-Row x 53-Week Contribution Grid'));
+  assert.ok(svg.includes('Full-Year 7-Row x 53-Week Pixel Contribution Grid'));
   assert.ok(svg.includes('<path d="M '));
 
-  // Verify 3-digit counts cap cleanly at 99+ with compact font size
   const heavyCalendar = {
     totalContributions: 1879,
     weeks: Array.from({ length: 53 }, (_, w) => ({
@@ -56,9 +55,9 @@ test('normalizes a full 53-week GitHub year and renders compact numbered SVG', (
   const normalized = normalizeFullYearCalendar('SilencioOrgs', heavyCalendar);
   const heavySvg = renderFullYearActivitySvg(normalized);
   assert.ok(heavySvg.includes('1,879 contributions in the past year'));
-  assert.ok(heavySvg.includes('width="12.4" height="12.4" rx="3" fill="#122D21" stroke="#1E4D38" stroke-width="0.75" />'));
-  assert.equal(heavySvg.includes('>99+</text>'), false);
-  const gridBlock = heavySvg.match(/<g>([\s\S]*?)<\/g>/)?.[1] ?? '';
+  assert.ok(heavySvg.includes('width="12.4" height="12.4" fill="#383838" stroke="#4D4D4D" stroke-width="0.75" />'));
+  assert.ok(heavySvg.includes('width="12.4" height="12.4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.75" />'));
+  const gridBlock = heavySvg.match(/<g shape-rendering="crispEdges">([\s\S]*?)<\/g>/)?.[1] ?? '';
   assert.equal(gridBlock.includes('<text'), false);
   assert.equal(getOrangeIntensityLevel(0), 0);
   assert.equal(getOrangeIntensityLevel(27, 'FIRST_QUARTILE'), 1);
@@ -66,7 +65,7 @@ test('normalizes a full 53-week GitHub year and renders compact numbered SVG', (
   assert.equal(getOrangeIntensityLevel(120), 4);
 });
 
-test('verifies README.md and all 4 dark bento SVGs stay free of About and ToonForge', () => {
+test('verifies README.md and all 4 B&W pixel bento SVGs stay free of About and ToonForge', () => {
   const readme = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf-8');
   const hero = fs.readFileSync(
     new URL('../assets/bento/dashboard-hero.svg', import.meta.url),
@@ -86,7 +85,7 @@ test('verifies README.md and all 4 dark bento SVGs stay free of About and ToonFo
   assert.equal(/toonforge/i.test(focus), false);
   assert.ok(readme.includes('href="https://exeku.tech"'));
   assert.equal(readme.includes('github.com/SilencioOrgs/exeku'), false);
-  assert.ok(hero.includes('#161B22'));
-  assert.ok(focus.includes('#161B22'));
-  assert.ok(stack.includes('#161B22'));
+  assert.ok(hero.includes('#0A0A0A'));
+  assert.ok(focus.includes('#0A0A0A'));
+  assert.ok(stack.includes('#0A0A0A'));
 });

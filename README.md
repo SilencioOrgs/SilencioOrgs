@@ -1,8 +1,8 @@
 <div align="center">
 
-<!-- Top Bento Dashboard Header (Minimal Dark Theme) -->
+<!-- Top Pixel ASCII Bento Dashboard Header -->
 <a href="https://silencioorgs.dev">
-  <img src="./assets/bento/dashboard-hero.svg" alt="Asnor Sumdad — Bento Dashboard" width="100%" />
+  <img src="./assets/bento/dashboard-hero.svg" alt="Asnor Sumdad — Black and White Pixel ASCII Bento Dashboard" width="100%" />
 </a>
 
 <br />
@@ -28,12 +28,12 @@
 
 <br />
 
-<!-- Direct Navigation Bar -->
+<!-- Monochrome Flat-Square Navigation Bar -->
 <p align="center">
-  <a href="https://silencioorgs.dev"><img src="https://img.shields.io/badge/Portfolio-silencioorgs.dev-2D6A4F?style=for-the-badge&labelColor=161B22&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://exeku.tech"><img src="https://img.shields.io/badge/Exeku-exeku.tech-C96A3B?style=for-the-badge&labelColor=161B22&logoColor=white" alt="Exeku" /></a>
-  <a href="https://www.linkedin.com/in/sumdad-asnor-a-924566327"><img src="https://img.shields.io/badge/LinkedIn-Connect-21262D?style=for-the-badge&labelColor=161B22&logo=linkedin&logoColor=74C69D" alt="LinkedIn" /></a>
-  <a href="mailto:asnor023@gmail.com"><img src="https://img.shields.io/badge/Email-asnor023%40gmail.com-21262D?style=for-the-badge&labelColor=161B22&logo=gmail&logoColor=D97746" alt="Email" /></a>
+  <a href="https://silencioorgs.dev"><img src="https://img.shields.io/badge/PORTFOLIO-silencioorgs.dev-FFFFFF?style=flat-square&labelColor=0A0A0A&logo=vercel&logoColor=FFFFFF" alt="Portfolio" /></a>
+  <a href="https://exeku.tech"><img src="https://img.shields.io/badge/EXEKU-exeku.tech-1A1A1A?style=flat-square&labelColor=0A0A0A" alt="Exeku" /></a>
+  <a href="https://www.linkedin.com/in/sumdad-asnor-a-924566327"><img src="https://img.shields.io/badge/LINKEDIN-Connect-1A1A1A?style=flat-square&labelColor=0A0A0A&logo=linkedin&logoColor=FFFFFF" alt="LinkedIn" /></a>
+  <a href="mailto:asnor023@gmail.com"><img src="https://img.shields.io/badge/EMAIL-asnor023%40gmail.com-1A1A1A?style=flat-square&labelColor=0A0A0A&logo=gmail&logoColor=FFFFFF" alt="Email" /></a>
 </p>
 
 </div>
