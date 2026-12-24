@@ -22,7 +22,7 @@
     GITHUB ACTIVITY
   </text>
   <text x="224" y="34" fill="#D4D4D4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">
-    1,893 contributions in the past year
+    1,899 contributions in the past year
   </text>
   <rect x="742" y="16" width="114" height="24" fill="#000000" stroke="#737373" stroke-width="1" shape-rendering="crispEdges" />
   <text x="799" y="32" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">
@@ -416,7 +416,8 @@
     <rect x="841.6" y="70.0" width="12.4" height="12.4" fill="#383838" stroke="#4D4D4D" stroke-width="0.75" />
     <rect x="841.6" y="85.6" width="12.4" height="12.4" fill="#383838" stroke="#4D4D4D" stroke-width="0.75" />
     <rect x="841.6" y="101.2" width="12.4" height="12.4" fill="#383838" stroke="#4D4D4D" stroke-width="0.75" />
-    <rect x="841.6" y="116.8" width="12.4" height="12.4" fill="#111111" stroke="#262626" stroke-width="0.75" />
+    <rect x="841.6" y="116.8" width="12.4" height="12.4" fill="#383838" stroke="#4D4D4D" stroke-width="0.75" />
+    <rect x="841.6" y="132.4" width="12.4" height="12.4" fill="#111111" stroke="#262626" stroke-width="0.75" />
   </g>
 
   <!-- Divider + Graph Header + Monochrome Pixel Scale Legend -->
@@ -446,8 +447,8 @@
   <text x="24" y="325" fill="#737373" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">0</text>
 
   <!-- Full-Year Monochrome Area + Line Graph -->
-  <path d="M 53.0 308.2 L 68.3 312.2 L 83.6 320.0 L 98.9 284.7 L 114.2 318.0 L 129.5 319.7 L 144.8 312.4 L 160.2 316.5 L 175.5 316.7 L 190.8 314.4 L 206.1 310.2 L 221.4 314.4 L 236.7 319.5 L 252.0 320.2 L 267.3 318.5 L 282.6 318.7 L 297.9 321.7 L 313.2 322.0 L 328.5 320.0 L 343.8 321.7 L 359.2 321.5 L 374.5 320.7 L 389.8 321.5 L 405.1 322.0 L 420.4 322.0 L 435.7 322.0 L 451.0 322.0 L 466.3 322.0 L 481.6 322.0 L 496.9 319.5 L 512.2 321.5 L 527.5 321.0 L 542.8 322.0 L 558.2 322.0 L 573.5 322.0 L 588.8 322.0 L 604.1 322.0 L 619.4 322.0 L 634.7 321.7 L 650.0 317.2 L 665.3 248.0 L 680.6 255.3 L 695.9 309.2 L 711.2 258.3 L 726.5 316.2 L 741.8 308.9 L 757.2 307.9 L 772.5 302.9 L 787.8 306.1 L 803.1 307.1 L 818.4 295.8 L 833.7 315.0 L 849.0 320.2 L 849.0 322.0 L 53.0 322.0 Z" fill="url(#activityAreaGrad)" />
-  <path d="M 53.0 308.2 L 68.3 312.2 L 83.6 320.0 L 98.9 284.7 L 114.2 318.0 L 129.5 319.7 L 144.8 312.4 L 160.2 316.5 L 175.5 316.7 L 190.8 314.4 L 206.1 310.2 L 221.4 314.4 L 236.7 319.5 L 252.0 320.2 L 267.3 318.5 L 282.6 318.7 L 297.9 321.7 L 313.2 322.0 L 328.5 320.0 L 343.8 321.7 L 359.2 321.5 L 374.5 320.7 L 389.8 321.5 L 405.1 322.0 L 420.4 322.0 L 435.7 322.0 L 451.0 322.0 L 466.3 322.0 L 481.6 322.0 L 496.9 319.5 L 512.2 321.5 L 527.5 321.0 L 542.8 322.0 L 558.2 322.0 L 573.5 322.0 L 588.8 322.0 L 604.1 322.0 L 619.4 322.0 L 634.7 321.7 L 650.0 317.2 L 665.3 248.0 L 680.6 255.3 L 695.9 309.2 L 711.2 258.3 L 726.5 316.2 L 741.8 308.9 L 757.2 307.9 L 772.5 302.9 L 787.8 306.1 L 803.1 307.1 L 818.4 295.8 L 833.7 315.0 L 849.0 320.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
+  <path d="M 53.0 308.2 L 68.3 312.2 L 83.6 320.0 L 98.9 284.7 L 114.2 318.0 L 129.5 319.7 L 144.8 312.4 L 160.2 316.5 L 175.5 316.7 L 190.8 314.4 L 206.1 310.2 L 221.4 314.4 L 236.7 319.5 L 252.0 320.2 L 267.3 318.5 L 282.6 318.7 L 297.9 321.7 L 313.2 322.0 L 328.5 320.0 L 343.8 321.7 L 359.2 321.5 L 374.5 320.7 L 389.8 321.5 L 405.1 322.0 L 420.4 322.0 L 435.7 322.0 L 451.0 322.0 L 466.3 322.0 L 481.6 322.0 L 496.9 319.5 L 512.2 321.5 L 527.5 321.0 L 542.8 322.0 L 558.2 322.0 L 573.5 322.0 L 588.8 322.0 L 604.1 322.0 L 619.4 322.0 L 634.7 321.7 L 650.0 317.2 L 665.3 248.0 L 680.6 255.3 L 695.9 309.2 L 711.2 258.3 L 726.5 316.2 L 741.8 308.9 L 757.2 307.9 L 772.5 302.9 L 787.8 306.1 L 803.1 307.1 L 818.4 295.8 L 833.7 315.0 L 849.0 318.7 L 849.0 322.0 L 53.0 322.0 Z" fill="url(#activityAreaGrad)" />
+  <path d="M 53.0 308.2 L 68.3 312.2 L 83.6 320.0 L 98.9 284.7 L 114.2 318.0 L 129.5 319.7 L 144.8 312.4 L 160.2 316.5 L 175.5 316.7 L 190.8 314.4 L 206.1 310.2 L 221.4 314.4 L 236.7 319.5 L 252.0 320.2 L 267.3 318.5 L 282.6 318.7 L 297.9 321.7 L 313.2 322.0 L 328.5 320.0 L 343.8 321.7 L 359.2 321.5 L 374.5 320.7 L 389.8 321.5 L 405.1 322.0 L 420.4 322.0 L 435.7 322.0 L 451.0 322.0 L 466.3 322.0 L 481.6 322.0 L 496.9 319.5 L 512.2 321.5 L 527.5 321.0 L 542.8 322.0 L 558.2 322.0 L 573.5 322.0 L 588.8 322.0 L 604.1 322.0 L 619.4 322.0 L 634.7 321.7 L 650.0 317.2 L 665.3 248.0 L 680.6 255.3 L 695.9 309.2 L 711.2 258.3 L 726.5 316.2 L 741.8 308.9 L 757.2 307.9 L 772.5 302.9 L 787.8 306.1 L 803.1 307.1 L 818.4 295.8 L 833.7 315.0 L 849.0 318.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
   <rect x="51.5" y="306.7" width="3" height="3" fill="#D4D4D4" shape-rendering="crispEdges" />
   <rect x="66.8" y="310.7" width="3" height="3" fill="#D4D4D4" shape-rendering="crispEdges" />
   <rect x="82.1" y="318.5" width="3" height="3" fill="#D4D4D4" shape-rendering="crispEdges" />
@@ -500,7 +501,7 @@
   <rect x="801.6" y="305.6" width="3" height="3" fill="#D4D4D4" shape-rendering="crispEdges" />
   <rect x="816.9" y="294.3" width="3" height="3" fill="#D4D4D4" shape-rendering="crispEdges" />
   <rect x="832.2" y="313.5" width="3" height="3" fill="#D4D4D4" shape-rendering="crispEdges" />
-  <rect x="847.5" y="318.7" width="3" height="3" fill="#D4D4D4" shape-rendering="crispEdges" />
+  <rect x="847.5" y="317.2" width="3" height="3" fill="#D4D4D4" shape-rendering="crispEdges" />
 
   <!-- X-Axis Full-Year Month Labels -->
   <text x="53.0" y="342" fill="#8A8A8A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6">Dec</text>
