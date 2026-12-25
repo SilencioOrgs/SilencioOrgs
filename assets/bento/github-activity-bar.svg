@@ -418,6 +418,7 @@
     <rect x="841.6" y="101.2" width="12.4" height="12.4" fill="#383838" stroke="#4D4D4D" stroke-width="0.75" />
     <rect x="841.6" y="116.8" width="12.4" height="12.4" fill="#383838" stroke="#4D4D4D" stroke-width="0.75" />
     <rect x="841.6" y="132.4" width="12.4" height="12.4" fill="#111111" stroke="#262626" stroke-width="0.75" />
+    <rect x="841.6" y="148.0" width="12.4" height="12.4" fill="#111111" stroke="#262626" stroke-width="0.75" />
   </g>
 
   <!-- Divider + Graph Header + Monochrome Pixel Scale Legend -->
